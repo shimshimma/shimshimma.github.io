@@ -1,12 +1,11 @@
-// Shim Shimma documentation site interactivity.
+// Shim Shimma site interactivity.
 //
-// TO PUBLISH YOUR WALKTHROUGH VIDEO:
+// TO ADD YOUR YOUTUBE WALKTHROUGH VIDEO:
 // Paste the 11-character YouTube video ID between the quotes below, e.g.:
 //   const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ";
-// The site will automatically swap the placeholder for a privacy-enhanced
-// youtube-nocookie.com embed (loaded only when the visitor clicks Play).
+// The placeholder automatically upgrades to a click-to-load embed.
 const YOUTUBE_VIDEO_ID = "";
-const YOUTUBE_VIDEO_TITLE = "Shim Shimma walkthrough: one MCP URL for your AI assistants";
+const YOUTUBE_VIDEO_TITLE = "Shim Shimma: drop a whole server into your AI chat";
 
 (function initTheme() {
   const btn = document.getElementById("theme-toggle");
@@ -42,7 +41,7 @@ const YOUTUBE_VIDEO_TITLE = "Shim Shimma walkthrough: one MCP URL for your AI as
   const note = placeholder.querySelector(".video-note");
   const playBtn = placeholder.querySelector(".video-play-btn");
   if (note) {
-    note.textContent = "Click play to load the walkthrough from YouTube (privacy-enhanced embed).";
+    note.textContent = "Click play to watch the walkthrough on YouTube.";
   }
   if (!playBtn) return;
 
@@ -84,27 +83,6 @@ const YOUTUBE_VIDEO_TITLE = "Shim Shimma walkthrough: one MCP URL for your AI as
       window.setTimeout(() => {
         btn.textContent = original;
       }, 1500);
-    });
-  });
-})();
-
-(function initShimFilters() {
-  const buttons = Array.from(document.querySelectorAll("[data-filter]"));
-  const rows = Array.from(document.querySelectorAll(".shim-table tbody tr[data-category]"));
-  if (!buttons.length || !rows.length) return;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.getAttribute("data-filter") || "all";
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      rows.forEach((row) => {
-        const cat = row.getAttribute("data-category");
-        row.hidden = filter !== "all" && cat !== filter;
-      });
     });
   });
 })();
