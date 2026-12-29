@@ -109,7 +109,7 @@ Full guide: **[deploy.html](deploy.html)** &bull; One-click console launch: **[D
 - `assets/why-amplify-handshake.jpg` & `assets/shimmy-lab.jpg` — Mascot illustrations used inside the inline expandable sections.
 - `assets/references/` — Cast anchor sheet and vintage halftone style reference tile.
 - `assets/prompts/` — Exact image generation prompts (`prompts.json`, `prompts.md`) and comic script (`comic_script.md`).
-- `styles.css` & `app.js` — Lightweight static newsprint styling and hash-triggered `<details>` expansion (zero build step).
+- `styles.css` — Zero-JS static newsprint styling with float-wrapped feature notes and responsive AVIF/WebP/JPEG `<picture>` assets (zero build step).
 
 ## License
 

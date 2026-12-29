@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Shim Shimma — Shims for Your AI Chats</title>
   <meta name="description" content="Shims are cool missing features that sit outside your chat sandbox, built to add superpowers to your conversations. Deploy your own Shim Shimma on AWS Amplify." />
-  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -39,100 +40,122 @@
     <section class="comic-stage" aria-label="Shim Shimma Illustrated Comic">
       <article class="comic-sheet" id="meet-the-shim">
         <figure class="sheet-frame">
-          <img src="assets/comic/00-cover.jpg" alt="Vintage 10-cent No. 1 comic book cover titled 'SHIM SHIMMA!' with top-right lettering reading 'AWS AMPLIFY YOUR IDEAS HACKATHON ENTRY' and a red ribbon proclaiming 'NOT AN AGENT! NOT A SKILL! HERE TO HELP YOUR CHATS!' Front and center in a golden sunburst waves Shim: an absurdly earnest bright-orange ribbed doorstop wedge wearing white cartoon gloves and blue sneakers, flagged by a giant red arrow reading 'INTRODUCING THE SHIM!' A yellow bottom plaque delivers the elevator pitch: 'SHIMS ARE COOL MISSING FEATURES THAT SIT OUTSIDE YOUR CHAT SANDBOX BUILT TO HELP ADD SUPER POWERS TO YOUR CONVERSATIONS.' Think of it as the friendliest piece of hardware ever hired to hold a door open for your AI." loading="eager" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/00-cover-480.avif 480w, assets/comic/00-cover.avif 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/00-cover-480.webp 480w, assets/comic/00-cover.webp 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/00-cover.jpg" width="832" height="1248" alt="Vintage 10-cent No. 1 comic book cover titled 'SHIM SHIMMA!' with top-right lettering reading 'AWS AMPLIFY YOUR IDEAS HACKATHON ENTRY' and a red ribbon proclaiming 'NOT AN AGENT! NOT A SKILL! HERE TO HELP YOUR CHATS!' Front and center in a golden sunburst waves Shim: an absurdly earnest bright-orange ribbed doorstop wedge wearing white cartoon gloves and blue sneakers, flagged by a giant red arrow reading 'INTRODUCING THE SHIM!' A yellow bottom plaque delivers the elevator pitch: 'SHIMS ARE COOL MISSING FEATURES THAT SIT OUTSIDE YOUR CHAT SANDBOX BUILT TO HELP ADD SUPER POWERS TO YOUR CONVERSATIONS.' Think of it as the friendliest piece of hardware ever hired to hold a door open for your AI." loading="eager" fetchpriority="high" decoding="sync" />
+          </picture>
         </figure>
       </article>
 
       <article class="comic-sheet" id="collaborate">
         <figure class="sheet-frame">
-          <img src="assets/comic/01-sandboxes.jpg" alt="Vintage comic page titled 'MAKE THE CHAT ASSISTANTS COLLABORATE — EACH AI IS GREAT AT ONE THING, BUT STUCK ALONE IN ITS OWN SANDBOX!' Three lonely AI mascots brood in literally separate brick sandboxes. Up top, purple Muse waves a movie clapperboard beside a tripod camera and a tiny plastic shovel, lamenting: 'I MAKE MOVIES... BUT I WISH I COULD SING!' In the middle circular peephole, cobalt-blue Gemini clutches sheet music behind dramatic iron bars and rusted chains like a songwriter jailed for unlicensed humming: 'I MAKE SONGS AND ART... BUT I WISH I COULD MAKE MOVIES!' Below, coral Claude sits directly in the sand beside an inkwell holding a spiral notebook, sighing inside a thought cloud: 'I WRITE GREAT STORIES... WISH I COULD SING OR FILM!' Every chat assistant has main-character talent and zero group-project privileges." loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/01-sandboxes-480.avif 480w, assets/comic/01-sandboxes.avif 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/01-sandboxes-480.webp 480w, assets/comic/01-sandboxes.webp 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/01-sandboxes.jpg" width="832" height="1248" alt="Vintage comic page titled 'MAKE THE CHAT ASSISTANTS COLLABORATE — EACH AI IS GREAT AT ONE THING, BUT STUCK ALONE IN ITS OWN SANDBOX!' Three lonely AI mascots brood in literally separate brick sandboxes. Up top, purple Muse waves a movie clapperboard beside a tripod camera and a tiny plastic shovel, lamenting: 'I MAKE MOVIES... BUT I WISH I COULD SING!' In the middle circular peephole, cobalt-blue Gemini clutches sheet music behind dramatic iron bars and rusted chains like a songwriter jailed for unlicensed humming: 'I MAKE SONGS AND ART... BUT I WISH I COULD MAKE MOVIES!' Below, coral Claude sits directly in the sand beside an inkwell holding a spiral notebook, sighing inside a thought cloud: 'I WRITE GREAT STORIES... WISH I COULD SING OR FILM!' Every chat assistant has main-character talent and zero group-project privileges." loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
 
       <article class="comic-sheet" id="matchmaker">
         <figure class="sheet-frame">
-          <img src="assets/comic/02-matchmaker.jpg" alt="Vintage three-panel comic page showing Shim solving AI loneliness with good hospitality instead of a crowbar. Left panel: cheerful orange doorstop Shim gently props open an unlocked wooden 'SANDBOX' door as golden sunlight pours in, waving warmly with a friendly speech bubble: 'LONELY IN YOUR SANDBOX? LET ME BE YOUR BLIND-DATE MATCHMAKER!' Upper-right circular cafe vignette: Shim, now rocking a waiter towel over one arm like the world's most helpful wedge-shaped maitre d', seats labeled Claude, Gemini, and Muse around a candlelit red-checkered table. Bottom panel: Muse throws its hands up beaming 'GEMINI CAN SING FOR MY MOVIES?!' while Gemini grins in the middle and Claude cheers 'AND WE CAN TEAM UP FROM ONE CHAT?!' Congratulations—you just invented an MCP-powered creative agency in a single prompt." loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/02-matchmaker-480.avif 480w, assets/comic/02-matchmaker.avif 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/02-matchmaker-480.webp 480w, assets/comic/02-matchmaker.webp 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/02-matchmaker.jpg" width="832" height="1248" alt="Vintage three-panel comic page showing Shim solving AI loneliness with good hospitality instead of a crowbar. Left panel: cheerful orange doorstop Shim gently props open an unlocked wooden 'SANDBOX' door as golden sunlight pours in, waving warmly with a friendly speech bubble: 'LONELY IN YOUR SANDBOX? LET ME BE YOUR BLIND-DATE MATCHMAKER!' Upper-right circular cafe vignette: Shim, now rocking a waiter towel over one arm like the world's most helpful wedge-shaped maitre d', seats labeled Claude, Gemini, and Muse around a candlelit red-checkered table. Bottom panel: Muse throws its hands up beaming 'GEMINI CAN SING FOR MY MOVIES?!' while Gemini grins in the middle and Claude cheers 'AND WE CAN TEAM UP FROM ONE CHAT?!' Congratulations—you just invented an MCP-powered creative agency in a single prompt." loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
 
       <article class="comic-sheet" id="aws-squad">
         <figure class="sheet-frame">
-          <img src="assets/comic/03-aws-squad.jpg" alt="Vintage comic page titled 'BRING IN THE AWS SQUAD!' with yellow subtitle 'OPEN ONE DOOR TO COOL CLOUD FEATURES FROM AWS!' Inside a keyhole-shaped top inset, grinning orange wedge Shim pulls open twin wooden archway doors labeled 'AWS CLOUD' on the left and 'COOL FEATURES' on the right, shouting joyfully: 'HEY! HAVE YOU SEEN ALL THE COOL FEATURES YOU CAN ADD FROM AWS?!' Below, massive courtyard doors swing wide onto a three-tier sunlit arena introducing the entire AWS Squad with crisp ribbon nameplates. Upper balcony tier: four matching friendly titans—DNA double-helix Strands Agents, silvery-blue glowing-sun-core robot Agent Core, lavender-purple brain-headed SageMaker, and smiling open-book Knowledge Base with a glowing teal circuit-brain above its pages. Middle colonnade tier: five waving AWS buddies—blue magnifying-glass OpenSearch, orange Greek-letter Lambda, pink branching-node Step Functions, teal studio-mic Transcribe, and turquoise eye-lens Rekognition. Foreground tier: magenta hexagon AWS Quick, Claude, Gemini, Muse, and chunky golden-orange triangular-A buddy AWS Amplify, announcing: 'HI, I AM AWS AMPLIFY! I HOST YOUR SHIM SERVER SO ANY CHAT CAN CALL THE WHOLE AWS SQUAD!' One permanent HTTPS MCP server, zero Kubernetes therapy bills." loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/03-aws-squad-480.avif 480w, assets/comic/03-aws-squad.avif 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/03-aws-squad-480.webp 480w, assets/comic/03-aws-squad.webp 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/03-aws-squad.jpg" width="832" height="1248" alt="Vintage comic page titled 'BRING IN THE AWS SQUAD!' with yellow subtitle 'OPEN ONE DOOR TO COOL CLOUD FEATURES FROM AWS!' Inside a keyhole-shaped top inset, grinning orange wedge Shim pulls open twin wooden archway doors labeled 'AWS CLOUD' on the left and 'COOL FEATURES' on the right, shouting joyfully: 'HEY! HAVE YOU SEEN ALL THE COOL FEATURES YOU CAN ADD FROM AWS?!' Below, massive courtyard doors swing wide onto a three-tier sunlit arena introducing the entire AWS Squad with crisp ribbon nameplates. Upper balcony tier: four matching friendly titans—DNA double-helix Strands Agents, silvery-blue glowing-sun-core robot Agent Core, lavender-purple brain-headed SageMaker, and smiling open-book Knowledge Base with a glowing teal circuit-brain above its pages. Middle colonnade tier: five waving AWS buddies—blue magnifying-glass OpenSearch, orange Greek-letter Lambda, pink branching-node Step Functions, teal studio-mic Transcribe, and turquoise eye-lens Rekognition. Foreground tier: magenta hexagon AWS Quick, Claude, Gemini, Muse, and chunky golden-orange triangular-A buddy AWS Amplify, announcing: 'HI, I AM AWS AMPLIFY! I HOST YOUR SHIM SERVER SO ANY CHAT CAN CALL THE WHOLE AWS SQUAD!' One permanent HTTPS MCP server, zero Kubernetes therapy bills." loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
 
-      <!-- Inline expandable right under AWS Squad -->
-      <details class="comic-expand" id="why-amplify">
-        <summary class="comic-expand-trigger">
-          <img class="comic-expand-avatar" src="assets/why-amplify-handshake.jpg" alt="Chunky golden-orange AWS Amplify robot-buddy and ribbed orange doorstop Shim shaking hands enthusiastically in a burst of vintage comic sparkles and motion lines — the official treaty between cloud hosting and chat superpowers." width="52" height="52" loading="lazy" />
-          <span class="comic-expand-copy">
-            <span class="comic-expand-kicker">How it works in practice</span>
-            <span class="comic-expand-title">AMPLIFY MAKES THE BEST MCP SERVERS</span>
-          </span>
-          <span class="comic-expand-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="comic-expand-panel">
-          <h3>AMPLIFY MAKES THE BEST MCP SERVERS</h3>
-          <figure class="expand-art">
-            <img src="assets/why-amplify-handshake.jpg" alt="Vintage four-color newsprint comic illustration of chunky golden-orange triangular-A robot AWS Amplify on the left and stepped bright-orange wedge mascot Shim in white gloves on the right leaning in for a celebratory handshake framed by black ink motion lines and golden sparkles — proving that hosting your own MCP server does not require waking up a DevOps team." loading="lazy" />
+      <!-- Inline text block right under AWS Squad -->
+      <section class="comic-note" id="why-amplify" aria-labelledby="why-amplify-heading">
+        <span class="comic-note-kicker">How it works in practice</span>
+        <h2 id="why-amplify-heading">AMPLIFY MAKES THE BEST MCP SERVERS</h2>
+        <div class="note-body">
+          <figure class="comic-note-art">
+            <picture>
+              <source type="image/avif" srcset="assets/why-amplify-handshake.avif" />
+              <source type="image/webp" srcset="assets/why-amplify-handshake.webp" />
+              <img src="assets/why-amplify-handshake.jpg" width="720" height="480" alt="Vintage four-color newsprint comic illustration of chunky golden-orange triangular-A robot AWS Amplify on the left and stepped bright-orange wedge mascot Shim in white gloves on the right leaning in for a celebratory handshake framed by black ink motion lines and golden sparkles." loading="lazy" decoding="async" />
+            </picture>
           </figure>
-          <div class="expand-body">
-            <!-- Write your AWS Amplify notes here -->
-            <p>Hosting a personal shim server shouldn't take a whole ops team. AWS Amplify gives Shim Shimma a permanent HTTPS URL, Cognito OAuth with real user groups, built-in S3 storage, a generous free DynamoDB-backed database, and individual secret management—without the usual infrastructure fuss.</p>
-            <p>Replace this text with your own notes on why you chose AWS Amplify for Shim Shimma.</p>
-          </div>
+          <!-- Write your AWS Amplify notes here -->
+          <p>Hosting a personal shim server shouldn't take a whole ops team. AWS Amplify gives Shim Shimma a permanent HTTPS URL, Cognito OAuth with real user groups, built-in S3 storage, a generous free DynamoDB-backed database, and individual secret management—without the usual infrastructure fuss.</p>
+          <p>Replace this text with your own notes on why you chose AWS Amplify for Shim Shimma.</p>
         </div>
-      </details>
+      </section>
 
       <article class="comic-sheet" id="quick-and-polly">
         <figure class="sheet-frame">
-          <img src="assets/comic/04-quick-and-polly.jpg" alt="Flowchart-shaped vintage comic page titled 'AWS QUICK &amp; POLLY!' connected by dashed arrows like a very polite diagram come to life. First node: magenta hexagon AWS Quick points at branching flowcharts and says: 'I AM AWS QUICK! I HELP YOU SEE THINGS IN FLOWS — TURN MESSY TASKS INTO VISUAL STEPS!' Second node: orange wedge Shim flourishes a hand ('Ta-da!') beside a retro microphone to introduce Polly, an emerald-teal cartoon parrot sporting audio-waveform chest feathers: 'AND MEET POLLY!' Third burst node: Polly spreads its wings and squawks joyfully into the mic: 'SQUAWK! I AM POLLY! TEXT TO SPEECH! I CAN HELP YOU TALK — HAND ME ANY SCRIPT!' Bottom strip: Claude hands over a page labeled 'SCRIPT', Polly belts out a soaring 'TRAA-LAA!!' surrounded by floating music notes, and purple Muse leaps for joy: 'NOW MY MOVIES HAVE A REAL VOICE!'" loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/04-quick-and-polly-480.avif 480w, assets/comic/04-quick-and-polly.avif 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/04-quick-and-polly-480.webp 480w, assets/comic/04-quick-and-polly.webp 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/04-quick-and-polly.jpg" width="832" height="1248" alt="Flowchart-shaped vintage comic page titled 'AWS QUICK &amp; POLLY!' connected by dashed arrows like a very polite diagram come to life. First node: magenta hexagon AWS Quick points at branching flowcharts and says: 'I AM AWS QUICK! I HELP YOU SEE THINGS IN FLOWS — TURN MESSY TASKS INTO VISUAL STEPS!' Second node: orange wedge Shim flourishes a hand ('Ta-da!') beside a retro microphone to introduce Polly, an emerald-teal cartoon parrot sporting audio-waveform chest feathers: 'AND MEET POLLY!' Third burst node: Polly spreads its wings and squawks joyfully into the mic: 'SQUAWK! I AM POLLY! TEXT TO SPEECH! I CAN HELP YOU TALK — HAND ME ANY SCRIPT!' Bottom strip: Claude hands over a page labeled 'SCRIPT', Polly belts out a soaring 'TRAA-LAA!!' surrounded by floating music notes, and purple Muse leaps for joy: 'NOW MY MOVIES HAVE A REAL VOICE!'" loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
 
       <article class="comic-sheet" id="bedrock">
         <figure class="sheet-frame">
-          <img src="assets/comic/05-bedrock-buddies.jpg" alt="Vintage stage-show comic page titled 'BRING IN MORE MODELS!' Beneath red velvet curtains and falling confetti, blue geodesic circuit-brain Bedrock—dressed like the smoothest emcee in cloud computing in a plaid blazer and red bowtie—gestures toward ten ridiculously adorable pet-friend models arranged in two neat rows with ribbon nameplates: starry puppy OpenAI Astra, bookish fox Claude Fable, golden retriever Amazon Ergo, tiny goggled terrier Grok, fluffy kitten Kimi, yellow chick GLM, striped tabby Stability, cheerful blue whale DeepSeek, wide-eyed bunny Gwen, and bandana pup Mistral. Bedrock announces: 'HI, I'M BEDROCK! NEED MORE FRIENDS? MEET MY CUTE MODEL BUDDIES!' Bottom-left diamond panel: cobalt-blue Gemini gasps in delight beside Shim: 'WOAH, I CAN EVEN DO WORK WHEN MY USAGE RUNS OUT!' Bottom-right diamond panel: a vintage plug-and-cable switchboard mascot labeled 'OPENROUTER' waves cheerfully from a doorway ('I'M ALSO AVAILABLE TOO!') alongside two green-accented puppies labeled 'NVIDIA MODELS.' Rate limits just met their kryptonite." loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/05-bedrock-buddies-480.avif 480w, assets/comic/05-bedrock-buddies.avif 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/05-bedrock-buddies-480.webp 480w, assets/comic/05-bedrock-buddies.webp 832w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/05-bedrock-buddies.jpg" width="832" height="1248" alt="Vintage stage-show comic page titled 'BRING IN MORE MODELS!' Beneath red velvet curtains and falling confetti, blue geodesic circuit-brain Bedrock—dressed like the smoothest emcee in cloud computing in a plaid blazer and red bowtie—gestures toward ten ridiculously adorable pet-friend models arranged in two neat rows with ribbon nameplates: starry puppy OpenAI Astra, bookish fox Claude Fable, golden retriever Amazon Ergo, tiny goggled terrier Grok, fluffy kitten Kimi, yellow chick GLM, striped tabby Stability, cheerful blue whale DeepSeek, wide-eyed bunny Gwen, and bandana pup Mistral. Bedrock announces: 'HI, I'M BEDROCK! NEED MORE FRIENDS? MEET MY CUTE MODEL BUDDIES!' Bottom-left diamond panel: cobalt-blue Gemini gasps in delight beside Shim: 'WOAH, I CAN EVEN DO WORK WHEN MY USAGE RUNS OUT!' Bottom-right diamond panel: a vintage plug-and-cable switchboard mascot labeled 'OPENROUTER' waves cheerfully from a doorway ('I'M ALSO AVAILABLE TOO!') alongside two green-accented puppies labeled 'NVIDIA MODELS.' Rate limits just met their kryptonite." loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
 
       <article class="comic-sheet" id="new-shims">
         <figure class="sheet-frame">
-          <img src="assets/comic/06-new-shims.jpg" alt="Vintage workshop comic page titled 'NEW SHIMS TO THE RESCUE!' with subtitle 'WIRE AI MODELS TO PYTHON &amp; JAVASCRIPT LIBRARIES TO BUILD NEW TOOLS FAST!' Top tilted drafting-board panel: smiling Shim shakes hands with a wooden artist's mannequin labeled 'DRAWING MODEL' while two grinning hardcover books labeled 'PYTHON LIBRARIES' and 'JAVASCRIPT LIBRARIES' look on like proud classmates: 'I CAN EVEN MAKE NEW FRIENDSHIPS!' Middle-left panel under caption 'PAIR ANY AI MODEL WITH PYTHON OR JAVASCRIPT LIBRARIES...': Shim cheerfully plugs power cables between a retro robot labeled 'AI MODELS' and a stacked gadget rig labeled 'PYTHON &amp; JS LIBRARIES.' Middle-right jagged lightning panel: 'CLANK! ZAP!' as a golden sparkling wedge labeled 'NEW SHIM' leaps out electrified with brand-new capabilities. Bottom confetti parade: Shim waves proudly alongside beaming Claude, Gemini, and Muse holding hands with their ribbon nameplates, captioned: '...AND CREATE BRAND-NEW SHIMS WHENEVER COOL NEW LIBRARIES DROP!'" loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/06-new-shims-480.avif 480w, assets/comic/06-new-shims.avif 848w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/06-new-shims-480.webp 480w, assets/comic/06-new-shims.webp 848w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/06-new-shims.jpg" width="848" height="1264" alt="Vintage three-panel comic page titled 'NEW SHIMS TO THE RESCUE!' Upper panel: cheerful orange wedge Shim stands beside a glowing golden shield-and-keyhole badge labeled 'OAUTH' guarding a locked 'SECRETS' vault box while smiling coral Claude and blue Gemini hold up permission slips, as Shim explains: 'CONNECT YOUR APIs WITHOUT LEAKING SECRETS! SHIMS USE OAUTH GROUPS TO MAKE SURE THEY'RE ABLE TO DO STUFF!' Middle diagonal lightning-split panel captioned 'ADD YOUR OWN LIBRARIES AND COMBINE FEATURES TO BUILD NEW SHIMS!': on the left track marked 'API + AI + LIBRARY', Shim snaps together glowing API, AI, and LIBRARY blocks; on the right track marked 'API + AI' and 'JUST A LIBRARY!', Shim and goggled golden Labrador Retriever Shimmy assemble blocks together. Bottom burst panel: sparkling multi-colored shims—teal, purple, yellow, coral-pink, and green—bounce and wave beside AWS Amplify and Shimmy beneath a speech bubble reading: 'DIFFERENT SHIMS, DIFFERENT SUPERPOWERS!'" loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
 
-      <!-- Inline expandable right under New Shims -->
-      <details class="comic-expand" id="shimmy">
-        <summary class="comic-expand-trigger">
-          <img class="comic-expand-avatar comic-expand-avatar-top" src="assets/shimmy-lab.jpg" alt="Shimmy the AI Studio Shim Lab golden Labrador Retriever wearing pushed-up cyan lab goggles, a white lab coat, and an orange neckerchief, happily holding up a tiny bright-orange wedge shim." width="52" height="52" loading="lazy" />
-          <span class="comic-expand-copy">
-            <span class="comic-expand-kicker">See how the AI Studio lab flow works</span>
-            <span class="comic-expand-title">Meet Shimmy the AI Studio Shim Lab!</span>
-          </span>
-          <span class="comic-expand-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="comic-expand-panel">
-          <h3>Shimmy: AI Studio Shim Lab!</h3>
-          <figure class="expand-art expand-art-shimmy">
-            <img src="assets/shimmy-lab.jpg" alt="Vintage comic portrait of Shimmy, the AI Studio Shim Lab golden Labrador Retriever — a very good boy wearing retro cyan-tinted lab goggles on his forehead, a crisp white lab coat, and a bright-orange neckerchief, grinning tongue-out while carefully holding up a tiny stepped orange wedge shim in a gloved paw." loading="lazy" />
+      <!-- Inline text block right under New Shims -->
+      <section class="comic-note" id="shimmy" aria-labelledby="shimmy-heading">
+        <span class="comic-note-kicker">See how the AI Studio lab flow works</span>
+        <h2 id="shimmy-heading">Meet Shimmy the AI Studio Shim Lab!</h2>
+        <div class="note-body">
+          <figure class="comic-note-art comic-note-art-compact">
+            <picture>
+              <source type="image/avif" srcset="assets/shimmy-lab.avif" />
+              <source type="image/webp" srcset="assets/shimmy-lab.webp" />
+              <img src="assets/shimmy-lab.jpg" width="480" height="480" alt="Vintage comic portrait of Shimmy, the AI Studio Shim Lab golden Labrador Retriever wearing retro cyan-tinted lab goggles on his forehead, a crisp white lab coat, and a bright-orange neckerchief, grinning tongue-out while holding up a tiny stepped orange wedge shim." loading="lazy" decoding="async" />
+            </picture>
           </figure>
-          <div class="expand-body">
-            <!-- Drop your Shimmy AI lab flow notes, steps, or screenshots here -->
-            <p><strong>Shimmy</strong> is the friendly AI Studio Shim Lab pup—your workshop buddy for bringing your own libraries, connecting OAuth-safe APIs, and pairing them with AI models to test fresh shim ideas before deploying them to your Amplify server.</p>
-            <ol>
-              <li>Pick your own library, OAuth-protected API, or AI model you want your chats to try.</li>
-              <li>Combine them interactively inside the AI Studio Shim Lab—API + AI + library, or just a library—and nail inputs, outputs, and permissions.</li>
-              <li>Ship the working shim to your Amplify server so any connected chat assistant can call it.</li>
-            </ol>
-            <p>Drop your walkthrough notes or screenshots right into this section in <code>index.html</code> anytime.</p>
-          </div>
+          <!-- Drop your Shimmy AI lab flow notes, steps, or screenshots here -->
+          <p><strong>Shimmy</strong> is the friendly AI Studio Shim Lab pup—your workshop buddy for bringing your own libraries, connecting OAuth-safe APIs, and pairing them with AI models to test fresh shim ideas before deploying them to your Amplify server.</p>
+          <ol>
+            <li>Pick your own library, OAuth-protected API, or AI model you want your chats to try.</li>
+            <li>Combine them interactively inside the AI Studio Shim Lab—API + AI + library, or just a library—and nail inputs, outputs, and permissions.</li>
+            <li>Ship the working shim to your Amplify server so any connected chat assistant can call it.</li>
+          </ol>
+          <p>Drop your walkthrough notes or screenshots right into this section in <code>index.html</code> anytime.</p>
         </div>
-      </details>
+      </section>
 
       <article class="comic-sheet" id="finale">
         <figure class="sheet-frame">
-          <img src="assets/comic/07-finale.jpg" alt="Borderless confetti-filled vintage comic finale spread starring giant foreground hero Shim, waving enthusiastically beneath a jagged speech burst reading: 'READY TO TRY? DEPLOY YOUR OWN SHIM SHIMMA ON AMPLIFY!' Behind Shim, the entire cast returns label-free in the exact same matching designs from earlier pages: coral Claude, cobalt Gemini, purple Muse, chunky golden-orange AWS Amplify, magenta hexagon AWS Quick, emerald parrot Polly, and blue circuit-brain Bedrock in a red bowtie, accompanied by the five AWS service buddies—blue magnifying-glass OpenSearch and orange Greek-letter Lambda at the bottom-left beside AWS Amplify, and pink branching-node Step Functions, teal studio-mic Transcribe, and turquoise eye-lens Rekognition at the bottom-right beside Bedrock. Towering across the sunlit stone archway in back stand the four matching titans: red-and-blue DNA double-helix Strands Agents, silvery-blue glowing-sun-core robot Agent Core, lavender-purple brain-headed SageMaker, and giant smiling open-book Knowledge Base with a glowing teal circuit-brain floating above its pages. Festive bottom ribbon banner: 'SHIM SHIMMA, HERE TO HELP YOU SHIM IT UP!'" loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="assets/comic/07-finale-480.avif 480w, assets/comic/07-finale.avif 848w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <source type="image/webp" srcset="assets/comic/07-finale-480.webp 480w, assets/comic/07-finale.webp 848w" sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
+            <img src="assets/comic/07-finale.jpg" width="848" height="1264" alt="Borderless fireworks-and-confetti vintage comic finale spread starring giant foreground hero Shim waving enthusiastically with both white-gloved hands beneath a jagged speech burst reading: 'READY TO TRY? DEPLOY YOUR OWN SHIM SHIMMA ON AMPLIFY!' Behind Shim across a sunlit stone courtyard, the entire cast returns label-free: along the upper balcony stand the four matching titans—red-and-blue DNA double-helix Strands Agents, silvery-blue glowing-sun-core robot Agent Core, lavender-purple brain-headed SageMaker, and smiling open-book Knowledge Base with a glowing teal circuit-brain above its pages; in the left courtyard group wave coral Claude, cobalt Gemini, purple Muse, chunky golden-orange AWS Amplify, and goggled golden Labrador Retriever Shimmy holding a tiny orange shim; in the right courtyard group gather magenta hexagon AWS Quick, emerald-teal parrot Polly, blue circuit-brain Bedrock in a red bowtie, blue magnifying-glass OpenSearch, pink branching-nodes Step Functions, teal studio-mic Transcribe, and turquoise eye-lens Rekognition. Festive bottom ribbon banner: 'SHIM SHIMMA, HERE TO HELP YOU SHIM IT UP!'" loading="lazy" decoding="async" />
+          </picture>
         </figure>
       </article>
     </section>
@@ -141,11 +164,5 @@
       <a class="ink-btn ink-btn-orange ink-btn-xl" href="deploy.html">Deploy to Amplify &rarr;</a>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <p><strong>Shim Shimma</strong> &mdash; Open source under <code>MITNC-1.0</code>. Built to keep chat assistants friendly, flexible, and un-stuck.</p>
-  </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>

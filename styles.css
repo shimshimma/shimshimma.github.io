@@ -200,8 +200,12 @@ body {
   color: #2f2a26;
 }
 
+picture {
+  display: contents;
+}
+
 .guide-article code {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.88em;
   background: var(--paper-deep);
   padding: 1px 6px;
@@ -244,124 +248,20 @@ body {
   height: auto;
 }
 
-/* Inline expandable feature notes */
-.comic-expand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: -6px 0;
-}
-
-.comic-expand-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  list-style: none;
-  cursor: pointer;
-  background: var(--yellow);
-  color: var(--ink);
-  border: 2.5px solid var(--ink);
-  border-radius: 999px;
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 8px 16px 8px 10px;
-  max-width: 100%;
-  user-select: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.comic-expand-trigger::-webkit-details-marker {
-  display: none;
-}
-
-.comic-expand-trigger:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--ink);
-}
-
-.comic-expand-trigger:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-.comic-expand-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  object-fit: cover;
-  background: var(--paper);
-  flex-shrink: 0;
-  display: block;
-}
-
-.comic-expand-avatar-top {
-  object-position: center 25%;
-}
-
-.comic-expand-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  line-height: 1.2;
-}
-
-.comic-expand-kicker {
-  font-family: "Patrick Hand", cursive, sans-serif;
-  font-size: 0.9rem;
-  color: #3a3126;
-}
-
-.comic-expand-title {
-  font-weight: 800;
-  font-size: 0.98rem;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-}
-
-.comic-expand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: var(--white);
-  color: var(--ink);
-  font-weight: 800;
-  font-size: 1.15rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
-}
-
-.comic-expand[open] .comic-expand-icon {
-  transform: rotate(45deg);
-  background: var(--orange);
-  color: var(--white);
-}
-
-.comic-expand-panel {
+/* Inline editorial text blocks between comic pages */
+.comic-note {
   width: 100%;
-  margin-top: 14px;
-  padding: 24px 26px;
+  padding: 26px 30px;
   background: #fbf5e6;
-  border: 2.5px solid var(--ink);
-  border-radius: 10px;
-  box-shadow: 5px 5px 0 var(--ink);
+  border: 3.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 var(--ink);
 }
 
-.comic-expand-panel h3 {
-  font-family: "Bangers", Impact, sans-serif;
-  font-size: 1.85rem;
-  letter-spacing: 0.03em;
-  line-height: 1.08;
-  margin: 0 0 16px;
-}
-
-.expand-art {
-  max-width: 480px;
-  margin: 0 0 18px;
+.comic-note-art {
+  float: left;
+  width: 240px;
+  margin: 4px 22px 12px 0;
   background: var(--paper);
   border: 2.5px solid var(--ink);
   border-radius: 8px;
@@ -369,44 +269,70 @@ body {
   overflow: hidden;
 }
 
-.expand-art img {
+.comic-note-art-compact {
+  width: 190px;
+}
+
+.comic-note-art img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.expand-art-shimmy {
-  max-width: 220px;
+.comic-note-kicker {
+  display: inline-block;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 2px 10px;
+  margin-bottom: 12px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-.expand-body {
+.comic-note h2 {
+  font-family: "Bangers", Impact, sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.15rem);
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.note-body {
+  display: flow-root;
   font-size: 1rem;
   line-height: 1.7;
   color: #24201c;
 }
 
-.expand-body p {
+.note-body p {
   margin: 0 0 14px;
 }
 
-.expand-body p:last-child,
-.expand-body ol:last-child,
-.expand-body ul:last-child {
+.note-body p:last-child,
+.note-body ol:last-child,
+.note-body ul:last-child {
   margin-bottom: 0;
 }
 
-.expand-body ol,
-.expand-body ul {
+.note-body ol,
+.note-body ul {
   margin: 0 0 14px;
-  padding-left: 22px;
+  padding-left: 0;
+  list-style-position: inside;
 }
 
-.expand-body li {
+.note-body li {
   margin-bottom: 6px;
 }
 
-.expand-body code {
-  font-family: "IBM Plex Mono", monospace;
+.note-body code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.88em;
   background: var(--paper-deep);
   padding: 1px 6px;
@@ -414,14 +340,14 @@ body {
   border: 1px solid rgba(25, 22, 20, 0.2);
 }
 
-.expand-body a {
+.note-body a {
   color: #b84214;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.expand-body a:hover {
+.note-body a:hover {
   color: var(--ink);
 }
 
@@ -460,7 +386,7 @@ body {
 }
 
 .deploy-hero-box code {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.96rem;
   font-weight: 600;
   word-break: break-all;
@@ -532,13 +458,6 @@ body {
   box-shadow: 5px 5px 0 var(--ink);
 }
 
-.site-footer {
-  text-align: center;
-  padding: 18px 16px 36px;
-  font-size: 0.88rem;
-  color: #4b433b;
-}
-
 @media (max-width: 720px) {
   .page-wrap {
     padding: 16px 10px 44px;
@@ -546,11 +465,17 @@ body {
   .sheet-frame {
     box-shadow: 4px 4px 0 var(--ink);
   }
-  .comic-expand-trigger {
-    border-radius: 18px;
-    padding: 10px 14px;
+  .comic-note {
+    padding: 20px 18px;
+    box-shadow: 4px 4px 0 var(--ink);
   }
-  .comic-expand-panel {
-    padding: 18px 16px;
+  .comic-note-art {
+    float: none;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 0 16px;
+  }
+  .comic-note-art-compact {
+    max-width: 190px;
   }
 }
