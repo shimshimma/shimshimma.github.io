@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shim Shimma — Documentation &amp; Overview</title>
+    <meta
+      name="description"
+      content="Open-source MCP connector on AWS Amplify Gen 3 that adds missing superpowers to Claude, Gemini, Muse, ChatGPT, and AWS Quick — including cross-chat delegation."
+    />
+    <meta property="og:title" content="Shim Shimma — Documentation &amp; Overview" />
+    <meta
+      property="og:description"
+      content="One MCP URL for AWS tools, browser recording, custom JS shims, and cross-assistant delegation. Built on AWS Amplify Gen 3."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shimshimma.github.io/" />
+    <meta
+      property="og:image"
+      content="https://shimshimma.github.io/assets/delegate-shim.webp"
+    />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("shimshimma-docs-theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Shim<em>Shimma</em></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#demo">Demo</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#shims">Shims</a>
+          <a href="#docs">Docs</a>
+          <a href="#deploy">Deploy</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="btn btn-sm btn-ghost"
+            href="https://shim.amplify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Studio
+          </a>
+          <a
+            class="btn btn-sm"
+            href="https://github.com/shimshimma/shimshimma"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <button class="btn btn-sm btn-ghost" id="theme-toggle" type="button">
+            Dark
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="container">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open-source MCP server &middot; AWS Amplify Gen 3
+          </p>
+          <h1>The missing key for your AI chat assistants.</h1>
+          <p class="hero-lead">
+            Paste one MCP URL into Claude, Gemini, Muse, ChatGPT, or AWS Quick to
+            run AWS tools, record live browser sessions, build custom JS shims,
+            and hand tasks directly from one assistant to another.
+          </p>
+
+          <div class="hero-cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/shimshimma/shimshimma"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View source on GitHub
+            </a>
+            <a class="btn" href="#docs">Read the docs</a>
+            <a
+              class="btn"
+              href="https://shim.amplify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open live Studio
+            </a>
+          </div>
+
+          <div class="endpoint-bar" aria-label="Production MCP endpoint">
+            <span class="endpoint-label">MCP URL</span>
+            <code class="endpoint-url">https://shim.amplify.app/api/mcp</code>
+            <button
+              class="btn btn-sm"
+              type="button"
+              data-copy="https://shim.amplify.app/api/mcp"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- YouTube walkthrough placeholder -->
+      <section class="section section-compact" id="demo">
+        <div class="container">
+          <div class="video-frame">
+            <div class="video-stage" id="video-stage">
+              <div class="video-placeholder" id="video-placeholder">
+                <button
+                  class="video-play-btn"
+                  type="button"
+                  aria-disabled="true"
+                  aria-label="Walkthrough video coming soon"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" />
+                  </svg>
+                </button>
+                <p class="video-title">Walkthrough video coming soon</p>
+                <p class="video-note">
+                  Reserved for the YouTube demo. Set <code>YOUTUBE_VIDEO_ID</code>
+                  in <code>app.js</code> to enable the click-to-load embed.
+                </p>
+              </div>
+            </div>
+
+            <div class="chapter-bar" aria-label="Video chapters">
+              <div class="chapter">
+                <span class="chapter-num">01</span>
+                <span class="chapter-name">Connect one MCP URL</span>
+                <span class="chapter-desc">Single endpoint with OAuth 2.1 step-up auth.</span>
+              </div>
+              <div class="chapter">
+                <span class="chapter-num">02</span>
+                <span class="chapter-name">Delegate across assistants</span>
+                <span class="chapter-desc">Pass skills and flows verbatim between chats.</span>
+              </div>
+              <div class="chapter">
+                <span class="chapter-num">03</span>
+                <span class="chapter-name">Build in AI Studio Shim Lab</span>
+                <span class="chapter-desc">Preview, download a .zip, and deploy to Amplify.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Architecture</p>
+              <h2>Self-contained, MCP-first, zero glue scripts.</h2>
+              <p class="section-sub">
+                One Next.js 15 app on AWS Amplify Gen 3 backed by Managed Postgres,
+                Amazon S3, and optional Amazon Cognito authentication — no external
+                workers, cron jobs, or Google Drive polling.
+              </p>
+            </div>
+          </div>
+
+          <figure class="diagram-frame">
+            <img
+              src="assets/delegate-shim.webp"
+              alt="Workflow diagram comparing no-shim manual copy-pasting versus using the Shim Shimma delegate shim across Muse, Gemini Agent, and Claude."
+              loading="lazy"
+            />
+            <figcaption class="diagram-caption">
+              Cross-assistant delegation via the <code>delegate</code> shim — requests,
+              skills, and AWS Quick flows pass straight through to the target chat
+              without manual copy-pasting.
+            </figcaption>
+          </figure>
+
+          <div class="pillars">
+            <article class="pillar">
+              <span class="pillar-num">01</span>
+              <h3>One MCP URL &amp; 3 task paces</h3>
+              <p>
+                Connect once to <code>/api/mcp</code>. Fast tasks return inline,
+                medium tasks (1–2 min) poll <code>get_result</code>, and async
+                delegations or approvals check back later. File transfers flow
+                directly through Amazon S3.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#3-pace-task-model-srccoretask-pacets"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Task pace model &rarr;
+              </a>
+            </article>
+
+            <article class="pillar">
+              <span class="pillar-num">02</span>
+              <h3>Cognito AuthN, Postgres RLS AuthZ</h3>
+              <p>
+                Amazon Cognito handles identity while Postgres enforces roles,
+                per-shim permissions, OAuth clients, and redirect origins across
+                14 Row-Level-Security-protected tables. Password auth is disabled
+                and hidden by default.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#single-url-apimcp-step-up-auth"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Auth &amp; database schema &rarr;
+              </a>
+            </article>
+
+            <article class="pillar">
+              <span class="pillar-num">03</span>
+              <h3>Prototype in Shim Lab, ship as .zip</h3>
+              <p>
+                In Google AI Studio mode, <code>SHIMSHIMMA_LAB_MODE</code> boots a
+                zero-DB preview for <code>shims/&lt;slug&gt;/</code>. Test inside
+                the sandboxed <code>node:vm</code> runner, download the portable
+                <code>.zip</code>, and upload straight to production.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#option-a-ai-studio--shim-lab-mode-zero-db-default-in-ai-studio"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                AI Studio Shim Lab guide &rarr;
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shim catalog -->
+      <section class="section" id="shims">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Catalog</p>
+              <h2>Built-in v2.0 shims</h2>
+              <p class="section-sub">
+                Eight active shims plus a starter template for writing your own
+                sandboxed JavaScript shims. Each row links straight to its manifest.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter shims by category">
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+                All
+              </button>
+              <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">
+                AI &amp; Routing
+              </button>
+              <button class="filter-btn" type="button" data-filter="media" aria-pressed="false">
+                Documents &amp; Media
+              </button>
+              <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">
+                Web &amp; Research
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="shim-table">
+              <thead>
+                <tr>
+                  <th>Shim</th>
+                  <th>Category</th>
+                  <th>Runtime</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-category="ai">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/delegate/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      delegate
+                    </a>
+                  </td>
+                  <td class="shim-cat">AI &amp; Routing</td>
+                  <td class="shim-runtime">client_shim</td>
+                  <td class="shim-desc">
+                    Passes prompts, skills, or AWS Quick flows straight to another
+                    connected assistant (Claude, Gemini, Muse, ChatGPT, Copilot,
+                    Codex, Antigravity).
+                  </td>
+                </tr>
+                <tr data-category="ai">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/bedrock/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      bedrock
+                    </a>
+                  </td>
+                  <td class="shim-cat">AI &amp; Routing</td>
+                  <td class="shim-runtime">aws_bridge</td>
+                  <td class="shim-desc">
+                    Lists, queries, and compares Amazon Bedrock foundation models
+                    under daily and monthly spend guardrails.
+                  </td>
+                </tr>
+                <tr data-category="ai">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/openrouter/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      openrouter
+                    </a>
+                  </td>
+                  <td class="shim-cat">AI &amp; Routing</td>
+                  <td class="shim-runtime">aws_bridge</td>
+                  <td class="shim-desc">
+                    Queries and compares hundreds of models through OpenRouter with
+                    independent Free (<code>:free</code>) and Paid tier quotas.
+                  </td>
+                </tr>
+                <tr data-category="media">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/claymation/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      claymation
+                    </a>
+                  </td>
+                  <td class="shim-cat">Documents &amp; Media</td>
+                  <td class="shim-runtime">amplify_js</td>
+                  <td class="shim-desc">
+                    Turns a reference picture and animation note into an interactive
+                    3D stop-motion claymation model viewer.
+                  </td>
+                </tr>
+                <tr data-category="media">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/polly/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      polly
+                    </a>
+                  </td>
+                  <td class="shim-cat">Documents &amp; Media</td>
+                  <td class="shim-runtime">aws_bridge</td>
+                  <td class="shim-desc">
+                    Synthesizes written text into natural spoken MP3 audio with
+                    Amazon Polly (supports attached IAM role or bridge keys).
+                  </td>
+                </tr>
+                <tr data-category="media">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/youtube-upload/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      youtube-upload
+                    </a>
+                  </td>
+                  <td class="shim-cat">Documents &amp; Media</td>
+                  <td class="shim-runtime">aws_bridge</td>
+                  <td class="shim-desc">
+                    Inspects your channel, lists videos, uploads new videos from S3,
+                    and updates video metadata via YouTube Data API v3.
+                  </td>
+                </tr>
+                <tr data-category="web">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/playwright/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      playwright
+                    </a>
+                  </td>
+                  <td class="shim-cat">Web &amp; Research</td>
+                  <td class="shim-runtime">aws_bridge</td>
+                  <td class="shim-desc">
+                    Opens a live webpage in headless Chromium, runs interactive
+                    steps, and records a smooth walkthrough video.
+                  </td>
+                </tr>
+                <tr data-category="web">
+                  <td>
+                    <a
+                      class="shim-name"
+                      href="https://github.com/shimshimma/shimshimma/blob/main/shims/amplify-knowledge-base/shim.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      amplify-knowledge-base
+                    </a>
+                  </td>
+                  <td class="shim-cat">Web &amp; Research</td>
+                  <td class="shim-runtime">aws_bridge</td>
+                  <td class="shim-desc">
+                    Shared searchable knowledge base stored in Postgres so every
+                    connected assistant can read and update notes.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-foot">
+            Building your own? Start from
+            <a
+              href="https://github.com/shimshimma/shimshimma/tree/main/shims/template"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <code>shims/template/</code>
+            </a>
+            (sandboxed <code>.mjs</code> exporting <code>ready(ctx)</code> and
+            <code>run(input, ctx)</code>).
+          </p>
+        </div>
+      </section>
+
+      <!-- Documentation deep-link map -->
+      <section class="section" id="docs">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Documentation</p>
+              <h2>Deep links into the repository guides</h2>
+              <p class="section-sub">
+                Every guide stays alongside the source code in
+                <code>shimshimma/shimshimma</code> so documentation never drifts
+                from implementation.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-grid">
+            <article class="doc-group">
+              <div class="doc-group-head">
+                <a
+                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Architecture &amp; Scope
+                </a>
+                <span class="doc-file">docs/architecture.md</span>
+              </div>
+              <p>
+                Repository layout, runtime modes, all 17 HTTP routes, MCP surface,
+                and reliability controls.
+              </p>
+              <div class="doc-links">
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#repository-map" target="_blank" rel="noopener noreferrer">Repo map</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#minimal-http-surface-17-routes-under-srcapp" target="_blank" rel="noopener noreferrer">HTTP routes</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#mcp-surface-srcmcpserverts" target="_blank" rel="noopener noreferrer">MCP tools</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#reliability-quotas-storage--spend-controls" target="_blank" rel="noopener noreferrer">Quotas &amp; spend</a>
+              </div>
+            </article>
+
+            <article class="doc-group">
+              <div class="doc-group-head">
+                <a
+                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Auth &amp; Database
+                </a>
+                <span class="doc-file">docs/auth-and-database.md</span>
+              </div>
+              <p>
+                Cognito-default Studio sign-in, step-up OAuth 2.1, flattened v1
+                Postgres migration, and Cloud Firestore sync.
+              </p>
+              <div class="doc-links">
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#studio-ui--server-actions" target="_blank" rel="noopener noreferrer">Studio sign-in</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#optional-oauth-via-environment-variables" target="_blank" rel="noopener noreferrer">Optional OAuth</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#database-schema--migrations-amplify--postgres-mode" target="_blank" rel="noopener noreferrer">14 RLS tables</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#cloud-firestore-support-ai-studio-mode" target="_blank" rel="noopener noreferrer">Firestore rules</a>
+              </div>
+            </article>
+
+            <article class="doc-group">
+              <div class="doc-group-head">
+                <a
+                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Deploy on AWS Amplify Gen 3
+                </a>
+                <span class="doc-file">docs/deploy-amplify.md</span>
+              </div>
+              <p>
+                Fork retargeting, S3 &amp; Bedrock integrations, secrets reference,
+                Cognito callback URLs, and smoke checks.
+              </p>
+              <div class="doc-links">
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md#app-configuration--fork-retargeting-amplifyjsonc" target="_blank" rel="noopener noreferrer">Fork retargeting</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md#first-party-aws-integrations" target="_blank" rel="noopener noreferrer">S3 &amp; Bedrock</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md#environment-variable--secret-reference" target="_blank" rel="noopener noreferrer">Env var reference</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md#cognito-hosted-ui-setup" target="_blank" rel="noopener noreferrer">Cognito setup</a>
+              </div>
+            </article>
+
+            <article class="doc-group">
+              <div class="doc-group-head">
+                <a
+                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Local Dev &amp; Verification
+                </a>
+                <span class="doc-file">docs/local-development.md</span>
+              </div>
+              <p>
+                Zero-DB Shim Lab in AI Studio, local Postgres setup, clean-room
+                verification gates, and rules linting.
+              </p>
+              <div class="doc-links">
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#option-a-ai-studio--shim-lab-mode-zero-db-default-in-ai-studio" target="_blank" rel="noopener noreferrer">Shim Lab mode</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#option-b-amplify--local-postgres-mode" target="_blank" rel="noopener noreferrer">Local Postgres</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#verification-commands" target="_blank" rel="noopener noreferrer">Verify commands</a>
+              </div>
+            </article>
+
+            <article class="doc-group">
+              <div class="doc-group-head">
+                <a
+                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Security Policy
+                </a>
+                <span class="doc-file">docs/SECURITY.md</span>
+              </div>
+              <p>
+                Core isolation boundaries, <code>node:vm</code> sandbox limits, HSTS, ZIP
+                export sandboxing, and vulnerability reporting.
+              </p>
+              <div class="doc-links">
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md#core-security-boundaries" target="_blank" rel="noopener noreferrer">Security boundaries</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md#reporting-a-vulnerability" target="_blank" rel="noopener noreferrer">Report an issue</a>
+              </div>
+            </article>
+
+            <article class="doc-group">
+              <div class="doc-group-head">
+                <a
+                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/coding-practices.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Coding Practices &amp; Agent Rules
+                </a>
+                <span class="doc-file">docs/coding-practices.md</span>
+              </div>
+              <p>
+                Lazy DB pool rules, client/server boundaries, 4-way shim parity,
+                anti-regression guards, and MITNC-1.0 terms.
+              </p>
+              <div class="doc-links">
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/coding-practices.md#critical-watch-outs--pitfalls" target="_blank" rel="noopener noreferrer">Watch-outs</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deploy quick start -->
+      <section class="section" id="deploy">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Self-host</p>
+              <h2>Deploy your own in three commands</h2>
+              <p class="section-sub">
+                Retarget <code>amplify.jsonc</code> to any app name, verify
+                everything locally, and deploy straight to AWS Amplify Gen 3.
+              </p>
+            </div>
+          </div>
+
+          <div class="deploy-grid">
+            <div class="code-card">
+              <div class="code-card-bar">
+                <span>bash</span>
+                <button
+                  class="btn btn-sm"
+                  type="button"
+                  data-copy="git clone git@github.com:shimshimma/shimshimma.git&#10;cd shimshimma &amp;&amp; npm ci&#10;npm run configure -- --name your-app-name&#10;npm run verify &amp;&amp; aws amplifygen3 deploy"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code><span class="code-comment"># 1. Clone and install</span>
+git clone git@github.com:shimshimma/shimshimma.git
+cd shimshimma &amp;&amp; npm ci
+
+<span class="code-comment"># 2. Point amplify.jsonc at your own app name</span>
+npm run configure -- --name your-app-name
+
+<span class="code-comment"># 3. Verify locally, then deploy preview</span>
+npm run verify &amp;&amp; aws amplifygen3 deploy</code></pre>
+            </div>
+
+            <div class="deploy-notes">
+              <div class="deploy-note-item">
+                <strong>Requires Node &gt;= 22 &amp; AWS CLI v2</strong>
+                <span>Uses <code>aws amplifygen3</code> with Managed Postgres and Next.js 15 standalone output.</span>
+              </div>
+              <div class="deploy-note-item">
+                <strong>Single flattened v1 migration</strong>
+                <span>One SQL file seeds all 14 RLS-protected tables, 8 active shims, 7 principal rules, and 15 redirect origins.</span>
+              </div>
+              <div class="deploy-note-item">
+                <strong>Production confirmation</strong>
+                <span>Always run <code>npm run verify</code> and check a preview deploy before passing <code>-e production</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Shim Shimma</strong> &middot; Licensed under
+          <a
+            href="https://github.com/shimshimma/shimshimma/blob/main/LICENSE.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MITNC-1.0
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="https://shim.amplify.app" target="_blank" rel="noopener noreferrer">shim.amplify.app</a>
+          <a href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+          <a href="https://github.com/shimshimma/shimshimma/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
