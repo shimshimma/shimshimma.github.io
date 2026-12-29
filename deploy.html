@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deploy to AWS Amplify Guide — Shim Shimma</title>
+  <meta name="description" content="Step-by-step guide to deploying your own Shim Shimma MCP server from GitHub onto AWS Amplify Gen 3." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="hackathon-banner">
+      <a href="https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas" target="_blank" rel="noopener">
+        Amplify Your Ideas Hackathon Entry &rarr;
+      </a>
+    </div>
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Shim Shimma Home">
+        <span class="wedge-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 28" width="32" height="24" fill="none">
+            <path d="M2 24L32 5L34 24H2Z" fill="#e65c24" stroke="#191614" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M10 19H31M16 14.5H31.5M22 10H32" stroke="#191614" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">SHIM SHIMMA</span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link is-current-page" href="deploy.html">Deploy to Amplify</a>
+        <a class="nav-link nav-link-solid" href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap page-wrap-guide">
+    <article class="guide-article">
+      <h1>Deploy Shim Shimma to AWS Amplify</h1>
+      <p class="guide-lead">Spin up your own personal MCP server on AWS Amplify Gen 3—complete with a permanent HTTPS URL, Cognito OAuth, S3 storage, a DynamoDB-backed database, and per-key secret management.</p>
+
+      <div class="deploy-hero-box">
+        <div class="endpoint-meta">
+          <span class="endpoint-label">GitHub Repository</span>
+          <code id="repoUrl">https://github.com/shimshimma/shimshimma</code>
+        </div>
+        <a class="ink-btn ink-btn-orange ink-btn-lg" href="https://console.aws.amazon.com/amplify/home#/deploy?repo=https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">Deploy on AWS Amplify &rarr;</a>
+      </div>
+
+      <ol class="guide-steps">
+        <li class="guide-step">
+          <span class="step-num">1</span>
+          <div>
+            <h2>Launch from GitHub in AWS Amplify</h2>
+            <p>Click <strong>Deploy on AWS Amplify</strong> above to fork or connect the repository and deploy the Amplify Gen 3 stack directly into your AWS account.</p>
+          </div>
+        </li>
+        <li class="guide-step">
+          <span class="step-num">2</span>
+          <div>
+            <h2>Add Optional Secrets One by One</h2>
+            <p>Open Amplify's Secrets panel and drop in only the keys you want (OpenRouter, Bedrock, Polly, etc.) individually—no full-file re-uploads.</p>
+          </div>
+        </li>
+        <li class="guide-step">
+          <span class="step-num">3</span>
+          <div>
+            <h2>Connect Your Chat Client</h2>
+            <p>Copy your live <code>https://&lt;your-app&gt;.amplifyapp.com/api/mcp</code> URL into Claude, Gemini, Muse, or any MCP-compatible chat assistant and sign in with Cognito OAuth.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Add screenshots, troubleshooting tips, or custom deploy notes here -->
+
+      <div class="guide-footer">
+        <a class="ink-btn ink-btn-yellow" href="index.html">&larr; Back to Home</a>
+        <a class="ink-btn" href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">View Source on GitHub (MITNC-1.0)</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Shim Shimma</strong> &mdash; Open source under <code>MITNC-1.0</code>. Built to keep chat assistants friendly, flexible, and un-stuck.</p>
+  </footer>
+</body>
+</html>

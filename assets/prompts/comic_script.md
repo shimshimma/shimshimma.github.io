@@ -14,8 +14,7 @@ CLAUDE: I WRITE GREAT STORIES... WISH I COULD SING OR FILM!
 
 ## PAGE 2
 ### PANEL 1
-SHIM (stepped orange wedge, nameplate SHIM, white gloves) slides under a padlocked wooden SANDBOX door.
-SFX: SHIM!!
+SHIM (stepped orange wedge, warm happy smile, white gloves) gently props open an unlocked wooden SANDBOX door like a helpful doorstop, waving warmly as inviting sunlight streams in.
 SHIM: LONELY IN YOUR SANDBOX? LET ME BE YOUR BLIND-DATE MATCHMAKER!
 ### PANEL 2
 SHIM seats CLAUDE, GEMINI, and MUSE together at a candlelit blind-date cafe table.
@@ -26,10 +25,10 @@ CLAUDE: AND WE CAN TEAM UP FROM ONE CHAT?!
 ## PAGE 3
 ### PANEL 1
 SECTION BANNER: BRING IN THE AWS SQUAD!
-SHIM grips giant handles on towering vault doors marked APIS, PYTHON AND JAVASCRIPT LIBRARIES.
-SHIM: HEY! HAVE YOU SEEN ALL THESE APIS AND LIBRARIES?!
+SHIM grips iron handles on tall brown wooden plank double doors with dark iron strap hinges marked AWS CLOUD and COOL FEATURES.
+SHIM: HEY! HAVE YOU SEEN ALL THE COOL FEATURES YOU CAN ADD FROM AWS?!
 ### PANEL 2
-The doors swing wide to reveal chunky cute friendly abstract orange-A buddy AWS AMPLIFY and magenta hexagon mascot AWS QUICK waving warmly, while three huge friendly giants tower in the background arches: STRANDS AGENTS (double-helix giant), AGENT CORE (glowing core titan), and SAGEMAKER (giant purple circuit-brain colossus).
+The doors swing wide into a three-tier sunlit courtyard introducing the whole AWS Squad: upper balcony with four matching titans STRANDS AGENTS (double-helix), AGENT CORE (silvery-blue glowing-core robot), SAGEMAKER (lavender-purple brain-headed giant), and KNOWLEDGE BASE (smiling open book with glowing teal circuit-brain); middle colonnade with five waving AWS buddies OPENSEARCH, LAMBDA, STEP FUNCTIONS, TRANSCRIBE, and REKOGNITION; foreground with chunky cute orange-A buddy AWS AMPLIFY, magenta hexagon AWS QUICK, CLAUDE, GEMINI, and MUSE.
 AWS AMPLIFY: HI, I AM AWS AMPLIFY! I HOST YOUR SHIM SERVER SO ANY CHAT CAN CALL THE WHOLE AWS SQUAD!
 
 ## PAGE 4
@@ -55,18 +54,32 @@ GEMINI looks amazed beside SHIM: EVEN WHEN MY FREE TIER RUNS OUT OR WE NEED HEAV
 ### PANEL 3
 Chunky cute AWS AMPLIFY smiles beside a SAFE BUDGET dial: YEP! SAFE SPEND CAPS AND THE WHOLE AWS SQUAD BUILT RIGHT IN!
 
-## PAGE 6
+## PAGE 6A — NEW SHIMS TO THE RESCUE!
 ### PANEL 1
 SECTION BANNER: NEW SHIMS TO THE RESCUE!
-SHIM stands at a workbench holding hands with a DRAWING MODEL on the left and stacked PYTHON AND JAVASCRIPT LIBRARIES on the right.
-SHIM: I CAN EVEN MAKE NEW FRIENDSHIPS!
+SHIM stands beside a golden shield-and-keyhole OAUTH badge guarding a tidy locked SECRETS box while smiling CLAUDE and GEMINI hold permission slips.
+SHIM: CONNECT YOUR APIS WITHOUT LEAKING SECRETS! OAUTH MAKES SURE THE RIGHT TOOLS GET THE RIGHT PERMISSIONS!
 ### PANEL 2
-SHIM connects the AI model to PYTHON AND JS LIBRARIES with glowing orange cables.
-CAPTION: PAIR ANY AI MODEL WITH PYTHON OR JAVASCRIPT LIBRARIES...
+SHIM and goggled lab pup SHIMMY snap together glowing blocks labeled API, AI, and LIBRARY on two tracks: API + AI + LIBRARY and JUST A LIBRARY!
+CAPTION: ADD YOUR OWN LIBRARIES AND COMBINE FEATURES TO BUILD NEW SHIMS!
 ### PANEL 3
-Sparks fly (CLANK! ZAP!) as a shiny orange badge stamped NEW SHIM pops out.
+Sparkling multi-colored stepped wedge shims—teal, purple, yellow, coral-pink, and green—bounce and wave beside orange SHIM and SHIMMY.
+SHIM: DIFFERENT COLORS, DIFFERENT SUPERPOWERS!
+
+## PAGE 6B — BRING YOUR OWN ADVENTURE!
+### PANEL 1
+Bright coral-red wedge shim wearing an OAuth badge beams a film reel into a screen.
+PLAQUE: UPLOAD TO YOUTUBE!
+### PANEL 2
+Cheerful purple wedge shim sculpts a chunky stop-motion clay dinosaur under a studio lamp.
+PLAQUE: MAKE A 3D CLAYMATION!
+### PANEL 3
+Cozy emerald-teal wedge shim holds a wooden embroidery hoop turning a painting into cross-stitch thread art.
+PLAQUE: MAKE AN IMAGE YOU CAN STITCH!
 ### PANEL 4
-SHIM grins at CLAUDE, GEMINI, and MUSE: ...AND CREATE BRAND-NEW SHIMS WHENEVER COOL NEW LIBRARIES DROP!
+Celebration splash under confetti: orange SHIM, SHIMMY, colorful teal, purple, yellow, and green shims, plus CLAUDE, GEMINI, and MUSE wave together.
+BANNER: BRING YOUR OWN ADVENTURE!
+RIBBON: MIX APIS, AI & LIBRARIES INTO WHATEVER YOU DREAM UP!
 
 ## PAGE 7
 ### PANEL 1
@@ -78,6 +91,5 @@ MUSE cranks a movie camera: CLAUDE'S IDEAS, GEMINI'S SONGS, AWS FLOWS, COOL NEW 
 
 ## PAGE 8
 ### PANEL 1
-Borderless celebratory finale spread under a grand APIS AND LIBRARIES archway with confetti: SHIM waves in center foreground surrounded by labeled CLAUDE, GEMINI, MUSE, chunky cute AWS AMPLIFY, AWS QUICK, POLLY the parrot, BEDROCK, KNOWLEDGE BASE, and huge friendly STRANDS AGENTS, AGENT CORE, and SAGEMAKER waving from the back.
-SHIM: HIT A WALL IN CHAT? JUST SLIDE A WEDGE UNDER IT AND MAKE NEW FRIENDS!
+Borderless celebratory finale spread under a sunlit archway with confetti: SHIM waves in center foreground beneath READY TO TRY? DEPLOY YOUR OWN SHIM SHIMMA ON AMPLIFY!, surrounded by labeled CLAUDE, GEMINI, MUSE, chunky cute AWS AMPLIFY, AWS QUICK, POLLY the parrot, BEDROCK in a red bowtie, plus cute AWS buddies OPENSEARCH, LAMBDA, STEP FUNCTIONS, TRANSCRIBE, and REKOGNITION. Towering behind them in the archway: DNA double-helix STRANDS AGENTS, silvery-blue glowing-core robot AGENT CORE, lavender-purple brain-headed SAGEMAKER, and open-book giant KNOWLEDGE BASE with a glowing teal circuit-brain.
 BANNER: SHIM SHIMMA, HERE TO HELP YOU SHIM IT UP!
