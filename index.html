@@ -1,708 +1,157 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Shim Shimma — Drop a whole server into your chat</title>
-    <meta
-      name="description"
-      content="Ever hit a 'sorry, I can't do that' wall in Claude, Gemini, ChatGPT, or Muse? A Shim drops a whole server into your chat with one link."
-    />
-    <meta property="og:title" content="Shim Shimma — Drop a whole server into your chat" />
-    <meta
-      property="og:description"
-      content="Plug-in superpowers for AI chat assistants. Hand work between chats, create 3D claymation, record websites, make voiceovers, and build your own shims in Google AI Studio."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://shimshimma.github.io/" />
-    <meta
-      property="og:image"
-      content="https://shimshimma.github.io/assets/shim-hero.jpg"
-    />
-    <link rel="icon" href="favicon.ico" />
-    <link rel="stylesheet" href="styles.css" />
-    <script>
-      (function () {
-        try {
-          var saved = window.localStorage.getItem("shimshimma-docs-theme");
-          if (saved === "dark" || saved === "light") {
-            document.documentElement.setAttribute("data-theme", saved);
-          } else if (
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-          ) {
-            document.documentElement.setAttribute("data-theme", "dark");
-          }
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shim Shimma — Shims for Your AI Chats</title>
+  <meta name="description" content="Shims are cool missing features that sit outside your chat sandbox, built to add superpowers to your conversations. Deploy your own Shim Shimma on AWS Amplify." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#meet-the-shim" aria-label="Shim Shimma Home">
+        <span class="wedge-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 28" width="32" height="24" fill="none">
+            <path d="M2 24L32 5L34 24H2Z" fill="#e65c24" stroke="#191614" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M10 19H31M16 14.5H31.5M22 10H32" stroke="#191614" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">SHIM SHIMMA</span>
+      </a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">S</span>
-          <span>Shim<em>Shimma</em></span>
-        </a>
+      <nav class="chapters" aria-label="Comic sections">
+        <a href="#meet-the-shim">Meet the Shim!</a>
+        <a href="#collaborate">1. Collaborate</a>
+        <a href="#aws-squad">2. AWS Squad</a>
+        <a href="#new-shims">3. New Shims</a>
+        <a href="#deploy">Deploy</a>
+      </nav>
 
-        <nav class="site-nav" aria-label="Primary">
-          <a href="#what-is-a-shim">What&rsquo;s a Shim</a>
-          <a href="#examples">Examples</a>
-          <a href="#demo">Video</a>
-          <a href="#build">Build your own</a>
-          <a href="#whats-next">What&rsquo;s next</a>
-          <a href="#docs">Docs</a>
-        </nav>
+      <div class="topbar-actions">
+        <a class="nav-link" href="shim-lab.html">Shim Lab</a>
+        <a class="nav-link" href="why-amplify.html">Why Amplify?</a>
+        <a class="nav-link nav-link-solid" href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
 
-        <div class="header-actions">
-          <a
-            class="btn btn-sm btn-ghost"
-            href="https://shim.amplify.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Live app
-          </a>
-          <a
-            class="btn btn-sm"
-            href="https://github.com/shimshimma/shimshimma"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-          <button class="btn btn-sm btn-ghost" id="theme-toggle" type="button">
-            Dark
-          </button>
+  <main class="page-wrap">
+    <section class="comic-stage" aria-label="Shim Shimma Illustrated Comic">
+      <article class="comic-sheet" id="meet-the-shim" data-label="Meet the Shim!">
+        <figure class="sheet-frame">
+          <img src="assets/comic/00-cover.jpg" alt="Meet the Shim! Shim Shimma Issue No. 1: Not an Agent! Not a Skill! Here to help your chats! Introducing the Shim solo in the center spotlight. Shims are cool missing features that sit outside your chat sandbox built to help add superpowers to your conversations." loading="eager" />
+        </figure>
+      </article>
+
+      <article class="comic-sheet" id="collaborate" data-label="Page 1 — Make the Chat Assistants Collaborate">
+        <figure class="sheet-frame">
+          <img src="assets/comic/01-sandboxes.jpg" alt="Page 1: Make the Chat Assistants Collaborate. Muse makes movies but wishes to sing; Gemini makes songs and art but wishes to make movies; Claude writes great stories and wishes to sing or film." loading="lazy" />
+        </figure>
+      </article>
+
+      <article class="comic-sheet" id="matchmaker" data-label="Page 2 — The Blind-Date Matchmaker">
+        <figure class="sheet-frame">
+          <img src="assets/comic/02-matchmaker.jpg" alt="Page 2: Shim pries open the sandbox door as a blind-date matchmaker and introduces Claude, Gemini, and Muse at a candlelit table so they can team up from one chat." loading="lazy" />
+        </figure>
+      </article>
+
+      <article class="comic-sheet" id="aws-squad" data-label="Page 3 — Bring in the AWS Squad!">
+        <figure class="sheet-frame">
+          <img src="assets/comic/03-aws-squad.jpg" alt="Page 3: Bring in the AWS Squad! Shim opens the APIs, Python & JavaScript Libraries doors to AWS Amplify, AWS Quick, and giant Strands Agents, Agent Core, and SageMaker." loading="lazy" />
+        </figure>
+      </article>
+
+      <article class="comic-sheet" id="quick-and-polly" data-label="Page 4 — AWS Quick & Polly">
+        <figure class="sheet-frame">
+          <img src="assets/comic/04-quick-and-polly.jpg" alt="Page 4: AWS Quick helps turn messy tasks into visual flows, and Polly the Text-to-Speech parrot reads Claude's script aloud for Muse's movies." loading="lazy" />
+        </figure>
+      </article>
+
+      <article class="comic-sheet" id="bedrock" data-label="Page 5 — Bring in More Models!">
+        <figure class="sheet-frame">
+          <img src="assets/comic/05-bedrock-buddies.jpg" alt="Page 5: Bring in More Models! Bedrock introduces himself and ten cute pet-friend models: OpenAI Astra, Claude Fable, Amazon Ergo, Grok, Kimi, GLM, Stability, DeepSeek, Gwen, and Mistral. Gemini marvels at doing work even when usage runs out, and OpenRouter pops in with NVIDIA models." loading="lazy" />
+        </figure>
+      </article>
+
+      <article class="comic-sheet" id="new-shims" data-label="Page 6 — New Shims to the Rescue!">
+        <figure class="sheet-frame">
+          <img src="assets/comic/06-new-shims.jpg" alt="Page 6: New Shims to the Rescue! Shim pairs AI models with Python and JavaScript libraries to forge brand-new shims whenever cool tools drop." loading="lazy" />
+        </figure>
+      </article>
+
+      <!-- Inline Shim Lab callout right under New Shims -->
+      <aside class="lab-callout" aria-label="AI Studio Shim Lab">
+        <div class="lab-callout-text">
+          <span class="badge-tag">WANT TO BUILD YOUR OWN?</span>
+          <p><strong>Curious?</strong> Check out how the <strong>AI Studio Shim Lab</strong> feature lets you prototype and test new shims.</p>
+        </div>
+        <a class="ink-btn ink-btn-yellow" href="shim-lab.html">Explore Shim Lab &rarr;</a>
+      </aside>
+
+      <article class="comic-sheet" id="finale" data-label="Page 7 — Ready to Try? Deploy on Amplify!">
+        <figure class="sheet-frame">
+          <img src="assets/comic/07-finale.jpg" alt="Page 7: Shim stands big, front and center waving with all friends behind: Ready to try? Deploy your own Shim Shimma on Amplify! Shim Shimma, here to help you shim it up!" loading="lazy" />
+        </figure>
+      </article>
+    </section>
+
+    <section class="connect-card" id="deploy">
+      <div class="connect-header">
+        <span class="badge-tag">GITHUB &rarr; AWS AMPLIFY DEPLOY</span>
+        <h2>Deploy Your Own Shim Shimma on AWS Amplify</h2>
+        <p>Spin up your own personal MCP server directly from the open-source GitHub repository into AWS Amplify—complete with a permanent HTTPS URL, Cognito OAuth, S3 storage, DynamoDB, and individual secret management.</p>
+      </div>
+
+      <div class="deploy-hero-box">
+        <div class="endpoint-meta">
+          <span class="endpoint-label">GitHub Repository</span>
+          <code id="repoUrl">https://github.com/shimshimma/shimshimma</code>
+        </div>
+        <a class="ink-btn ink-btn-orange ink-btn-lg" href="https://console.aws.amazon.com/amplify/home#/deploy?repo=https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">Deploy on AWS Amplify &rarr;</a>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <h3>Deploy from GitHub</h3>
+          <p>Click <strong>Deploy on AWS Amplify</strong> above to connect the GitHub repo and launch your own Amplify Gen 3 stack.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <h3>Add Your Secrets</h3>
+          <p>Drop in any optional keys (OpenRouter, Bedrock, Polly, etc.) individually in Amplify's Secrets panel—no full-file re-uploads.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <h3>Connect Your Chat</h3>
+          <p>Paste your live <code>https://&lt;your-app&gt;.amplifyapp.com/api/mcp</code> endpoint into Claude, Gemini, Muse, or any MCP client.</p>
         </div>
       </div>
-    </header>
 
-    <main id="main">
-      <!-- Hero -->
-      <section class="hero" id="top">
-        <div class="container">
-          <div class="hero-top">
-            <p class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              Open source &middot; Works with Claude, Gemini, Muse, ChatGPT &amp; AWS Quick
-            </p>
-            <h1>Shove a whole server into your chat.</h1>
-            <p class="hero-lead">
-              Ever hit that &ldquo;sorry, I can&rsquo;t do that&rdquo; wall in your
-              favorite AI chat? A <strong>Shim</strong> is a plug-in superpower you
-              drop into any conversation with one link &mdash; so your chat can call
-              real tools, team up with other AIs, or run custom things you built yourself.
-            </p>
-
-            <div class="hero-cta-row">
-              <a
-                class="btn btn-primary"
-                href="https://shim.amplify.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Try it live
-              </a>
-              <a class="btn" href="#examples">See what Shims can do</a>
-              <a
-                class="btn"
-                href="https://github.com/shimshimma/shimshimma"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
-
-            <div class="endpoint-bar" aria-label="Connector link">
-              <span class="endpoint-label">Connector link</span>
-              <code class="endpoint-url">https://shim.amplify.app/api/mcp</code>
-              <button
-                class="btn btn-sm"
-                type="button"
-                data-copy="https://shim.amplify.app/api/mcp"
-              >
-                Copy
-              </button>
-            </div>
-          </div>
-
-          <figure class="hero-art">
-            <img
-              src="assets/shim-hero.jpg"
-              alt="Illustration of a cobalt Shim cartridge sliding a whole server directly into a chat window, turning conversations into 3D clay models, audio waveforms, website video recordings, and connected chats."
-              width="1344"
-              height="756"
-            />
-            <figcaption>
-              <span>One plug-in piece connects your chat window to real computing power.</span>
-              <span>Ask in plain English &mdash; the result comes right back into the thread.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- What is a Shim? -->
-      <section class="section section-subtle" id="what-is-a-shim">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-kicker">The big idea</p>
-            <h2>Not a full agent. Not just a prompt. Something simpler.</h2>
-            <p class="section-sub">
-              You shouldn&rsquo;t have to babysit a whole autonomous computer or
-              copy-paste zip files between five open browser tabs. A Shim sits right
-              in the middle: you ask a simple question, it does one real job somewhere
-              else, and hands the answer back to your chat.
-            </p>
-          </div>
-
-          <div class="compare-grid">
-            <article class="compare-card">
-              <span class="compare-tag">An agent</span>
-              <h3>Runs its own computer</h3>
-              <p>
-                Great when you want software wandering off on its own for 20 minutes.
-                Overkill when you just want one thing done inside your conversation.
-              </p>
-            </article>
-
-            <article class="compare-card">
-              <span class="compare-tag">A skill</span>
-              <h3>Stuck inside one chat</h3>
-              <p>
-                A helpful set of instructions, but it can only use whatever that one
-                chat app already lets it touch &mdash; and none of your keys or custom tools.
-              </p>
-            </article>
-
-            <article class="compare-card is-shim">
-              <span class="compare-tag">A Shim</span>
-              <h3>A whole server, inside your chat</h3>
-              <p>
-                Give it an input, get back a finished result &mdash; audio, video, 3D
-                models, live web recordings, or an answer straight from a different AI.
-              </p>
-            </article>
-          </div>
-
-          <figure class="diagram-frame">
-            <img
-              src="assets/delegate-shim.webp"
-              alt="Comparison showing manual copy-pasting between Muse, Gemini Agent, and Claude versus letting the Delegate Shim hand requests straight across."
-              width="1200"
-              height="1404"
-              loading="lazy"
-            />
-            <figcaption class="diagram-caption">
-              Stop copying files between apps. With the <strong>Delegate</strong> shim,
-              Claude can ask Gemini for a picture, or Gemini can send a brainstorm to
-              AWS Quick, and bring the finished work right back to your chat.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Cool examples -->
-      <section class="section" id="examples">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-kicker">What you can do right now</p>
-            <h2>A few Shims already built in</h2>
-            <p class="section-sub">
-              Here is what happens when your chat window can suddenly reach real tools
-              outside its own sandbox.
-            </p>
-          </div>
-
-          <div class="examples-grid">
-            <article class="example-item">
-              <div class="example-meta">
-                <span class="example-label">Delegate</span>
-              </div>
-              <h3>Let your AI chats talk to each other</h3>
-              <p class="example-quote">
-                &ldquo;Ask Gemini to make an image for this post, then bring it back here.&rdquo;
-              </p>
-              <p>
-                Mix and match the strengths of Claude, Gemini, Muse, ChatGPT, and AWS
-                Quick from a single conversation &mdash; no switching tabs or hauling
-                files around manually.
-              </p>
-              <div class="example-links">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/delegate/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  See the shim &rarr;
-                </a>
-              </div>
-            </article>
-
-            <article class="example-item">
-              <div class="example-meta">
-                <span class="example-label">Claymation</span>
-              </div>
-              <h3>Turn a photo into 3D stop-motion clay</h3>
-              <p class="example-quote">
-                &ldquo;Sculpt this sketch as claymation and make it gently wave at 12 fps.&rdquo;
-              </p>
-              <p>
-                Send a picture and describe how you want it to move. You get back an
-                interactive 3D clay model you can spin around right inside the preview.
-              </p>
-              <div class="example-links">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/claymation/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  See the shim &rarr;
-                </a>
-              </div>
-            </article>
-
-            <article class="example-item">
-              <div class="example-meta">
-                <span class="example-label">Playwright</span>
-              </div>
-              <h3>Record a real website walkthrough</h3>
-              <p class="example-quote">
-                &ldquo;Open this page, click through the signup flow, and record a short clip.&rdquo;
-              </p>
-              <p>
-                Drives a real browser behind the scenes and hands back a smooth video
-                clip of the steps it took &mdash; great for demos, tutorials, and quick checks.
-              </p>
-              <div class="example-links">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/playwright/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  See the shim &rarr;
-                </a>
-              </div>
-            </article>
-
-            <article class="example-item">
-              <div class="example-meta">
-                <span class="example-label">Polly</span>
-              </div>
-              <h3>Turn any script into natural spoken audio</h3>
-              <p class="example-quote">
-                &ldquo;Read this newsletter draft out loud and send me the MP3.&rdquo;
-              </p>
-              <p>
-                Write your script in chat and get back a ready-to-share voiceover file
-                without opening a separate studio app.
-              </p>
-              <div class="example-links">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/polly/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  See the shim &rarr;
-                </a>
-              </div>
-            </article>
-
-            <article class="example-item">
-              <div class="example-meta">
-                <span class="example-label">YouTube Upload</span>
-              </div>
-              <h3>Upload and update videos from chat</h3>
-              <p class="example-quote">
-                &ldquo;List my recent videos and polish the description on the latest one.&rdquo;
-              </p>
-              <p>
-                Check your channel, browse uploads, post a new video, or tweak titles
-                and descriptions directly while brainstorming with your assistant.
-              </p>
-              <div class="example-links">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/youtube-upload/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  See the shim &rarr;
-                </a>
-              </div>
-            </article>
-
-            <article class="example-item">
-              <div class="example-meta">
-                <span class="example-label">OpenRouter &middot; Bedrock &middot; Knowledge Base</span>
-              </div>
-              <h3>Ask other AI models &amp; share one notebook</h3>
-              <p class="example-quote">
-                &ldquo;Compare how three different models answer this, and save the best one.&rdquo;
-              </p>
-              <p>
-                Get a second opinion from stronger models whenever you hit a free-tier
-                limit, and keep a shared notebook every chat can read and write to.
-              </p>
-              <div class="example-links">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/openrouter/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  OpenRouter
-                </a>
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/bedrock/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Bedrock
-                </a>
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/shims/amplify-knowledge-base/shim.json"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Knowledge Base
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- YouTube walkthrough placeholder -->
-      <section class="section section-subtle" id="demo">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-kicker">Demo</p>
-            <h2>Watch it in action</h2>
-            <p class="section-sub">
-              A quick walkthrough of dropping one link into your chat, letting assistants
-              hand work to each other, and building a brand-new shim from scratch.
-            </p>
-          </div>
-
-          <div class="video-frame">
-            <div class="video-stage" id="video-stage">
-              <div class="video-placeholder" id="video-placeholder">
-                <button
-                  class="video-play-btn"
-                  type="button"
-                  aria-disabled="true"
-                  aria-label="Walkthrough video coming soon"
-                >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" />
-                  </svg>
-                </button>
-                <p class="video-title">YouTube walkthrough coming soon</p>
-                <p class="video-note">
-                  Paste your 11-character video ID into <code>YOUTUBE_VIDEO_ID</code>
-                  in <code>app.js</code> to swap in the live embed.
-                </p>
-              </div>
-            </div>
-
-            <div class="chapter-bar" aria-label="Video chapters">
-              <div class="chapter">
-                <span class="chapter-num">01</span>
-                <span class="chapter-name">Paste one link</span>
-                <span class="chapter-desc">Give your chat a new shelf of tools in seconds.</span>
-              </div>
-              <div class="chapter">
-                <span class="chapter-num">02</span>
-                <span class="chapter-name">Watch chats team up</span>
-                <span class="chapter-desc">Send a task to another AI and get it back cleanly.</span>
-              </div>
-              <div class="chapter">
-                <span class="chapter-num">03</span>
-                <span class="chapter-name">Make your own Shim</span>
-                <span class="chapter-desc">Build it in Google AI Studio Lab and download it.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Build your own in Google AI Studio Shim Lab -->
-      <section class="section" id="build">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-kicker">Build your own</p>
-            <h2>Make a new Shim in Google AI Studio</h2>
-            <p class="section-sub">
-              No databases to set up, no forms full of tiny settings. Describe the tool
-              you wish existed in Google AI Studio&rsquo;s build box, preview it live
-              right beside it, and download the finished package when it clicks.
-            </p>
-          </div>
-
-          <div class="steps-list">
-            <article class="step-item">
-              <span class="step-num">Step 01</span>
-              <h3>Open Shim Lab</h3>
-              <p>
-                Launch Shim Shimma in Google AI Studio. It automatically switches into
-                the lightweight Lab view &mdash; zero setup needed.
-              </p>
-            </article>
-
-            <article class="step-item">
-              <span class="step-num">Step 02</span>
-              <h3>Describe your idea</h3>
-              <p>
-                Use Google&rsquo;s build box on the left to ask for the shim you want
-                in plain English. Tweak it by chatting until it behaves right.
-              </p>
-            </article>
-
-            <article class="step-item">
-              <span class="step-num">Step 03</span>
-              <h3>Preview &amp; test live</h3>
-              <p>
-                Hit <strong>Run</strong> in the Lab preview on the right to see real
-                results &mdash; interactive pages, 3D scenes, audio, images, or JSON.
-              </p>
-            </article>
-
-            <article class="step-item">
-              <span class="step-num">Step 04</span>
-              <h3>Download &amp; plug it in</h3>
-              <p>
-                Click <strong>Download .zip</strong> and upload it to your live server.
-                Every assistant you connect instantly gains your new superpower.
-              </p>
-            </article>
-          </div>
-
-          <div class="callout-strip">
-            <span>
-              Want to peek at a starter shim or read the Lab setup steps?
-            </span>
-            <div class="example-links">
-              <a
-                href="https://github.com/shimshimma/shimshimma/tree/main/shims/template"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Starter template &rarr;
-              </a>
-              <a
-                href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#option-a-ai-studio--shim-lab-mode-zero-db-default-in-ai-studio"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Shim Lab guide &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- What you can build next -->
-      <section class="section section-subtle" id="whats-next">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-kicker">What&rsquo;s next</p>
-            <h2>Turn any missing feature into a Shim</h2>
-            <p class="section-sub">
-              Once a chat can call a real box of code you control, the ceiling disappears.
-              A few directions people can build on top of this:
-            </p>
-          </div>
-
-          <div class="future-grid">
-            <article class="future-col">
-              <h3>Your own creative mini-studio</h3>
-              <p>
-                Drop in a rough sketch and get back an interactive poster, spin up a
-                custom 3D scene, or combine a soundtrack from one AI with video clips
-                from another &mdash; all guided from a single chat thread.
-              </p>
-            </article>
-
-            <article class="future-col">
-              <h3>Everyday personal helpers</h3>
-              <p>
-                Build tiny tools tailored to your life: check your favorite sites, pull
-                live updates into a calm morning brief, convert messy files into clean
-                handouts, or archive things the way you actually organize them.
-              </p>
-            </article>
-
-            <article class="future-col">
-              <h3>Shareable superpowers</h3>
-              <p>
-                Package a clever workflow once as a <code>.zip</code>, share it with
-                friends or teammates, and keep your own keys private &mdash; while
-                choosing which tools are open to try and which require signing in.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Quiet technical docs index -->
-      <section class="section" id="docs">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-kicker">For builders &amp; self-hosters</p>
-            <h2>Technical documentation</h2>
-            <p class="section-sub">
-              Ready to peek behind the curtain or host your own copy? Every guide lives
-              right next to the code on GitHub.
-            </p>
-          </div>
-
-          <div class="docs-list">
-            <article class="doc-row">
-              <div class="doc-row-top">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Host your own copy
-                </a>
-              </div>
-              <span class="doc-row-desc">
-                Retarget to your own app name, connect keys, and go live.
-              </span>
-              <div class="doc-row-links">
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md#app-configuration--fork-retargeting-amplifyjsonc" target="_blank" rel="noopener noreferrer">Fork setup</a>
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md#environment-variable--secret-reference" target="_blank" rel="noopener noreferrer">Settings list</a>
-              </div>
-            </article>
-
-            <article class="doc-row">
-              <div class="doc-row-top">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Run locally &amp; Shim Lab
-                </a>
-              </div>
-              <span class="doc-row-desc">
-                Open Shim Lab in AI Studio or run the full app on your machine.
-              </span>
-              <div class="doc-row-links">
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#option-a-ai-studio--shim-lab-mode-zero-db-default-in-ai-studio" target="_blank" rel="noopener noreferrer">Shim Lab</a>
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/local-development.md#verification-commands" target="_blank" rel="noopener noreferrer">Checks</a>
-              </div>
-            </article>
-
-            <article class="doc-row">
-              <div class="doc-row-top">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  How everything fits together
-                </a>
-              </div>
-              <span class="doc-row-desc">
-                Folder map, full list of shims, and how requests flow.
-              </span>
-              <div class="doc-row-links">
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#repository-map" target="_blank" rel="noopener noreferrer">Folder map</a>
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/architecture.md#shim-runtimes--built-in-catalog-shimsshimjson-schema-v20" target="_blank" rel="noopener noreferrer">Full shim table</a>
-              </div>
-            </article>
-
-            <article class="doc-row">
-              <div class="doc-row-top">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Sign-in &amp; permissions
-                </a>
-              </div>
-              <span class="doc-row-desc">
-                Protect private tools while leaving safe demos open to try.
-              </span>
-              <div class="doc-row-links">
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#studio-ui--server-actions" target="_blank" rel="noopener noreferrer">Sign-in</a>
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md#database-schema--migrations-amplify--postgres-mode" target="_blank" rel="noopener noreferrer">Database</a>
-              </div>
-            </article>
-
-            <article class="doc-row">
-              <div class="doc-row-top">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Safety &amp; security
-                </a>
-              </div>
-              <span class="doc-row-desc">
-                How keys stay out of chats and custom shims stay boxed in.
-              </span>
-              <div class="doc-row-links">
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md#core-security-boundaries" target="_blank" rel="noopener noreferrer">Boundaries</a>
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md#reporting-a-vulnerability" target="_blank" rel="noopener noreferrer">Report an issue</a>
-              </div>
-            </article>
-
-            <article class="doc-row">
-              <div class="doc-row-top">
-                <a
-                  href="https://github.com/shimshimma/shimshimma/blob/main/docs/coding-practices.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Coding notes &amp; agent guide
-                </a>
-              </div>
-              <span class="doc-row-desc">
-                Rules, watch-outs, changelog, and AI agent instructions.
-              </span>
-              <div class="doc-row-links">
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
-                <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>Shim Shimma</strong> &middot; Licensed under
-          <a
-            href="https://github.com/shimshimma/shimshimma/blob/main/LICENSE.txt"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            MITNC-1.0
-          </a>
-        </div>
-        <div class="footer-links">
-          <a href="https://shim.amplify.app" target="_blank" rel="noopener noreferrer">shim.amplify.app</a>
-          <a href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
-        </div>
+      <div class="connect-footer">
+        <a class="ink-btn ink-btn-yellow" href="why-amplify.html">Why AWS Amplify? &rarr;</a>
+        <a class="ink-btn" href="shim-lab.html">AI Studio Shim Lab &rarr;</a>
+        <a class="ink-btn" href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">View Source on GitHub (MITNC-1.0)</a>
       </div>
-    </footer>
+    </section>
+  </main>
 
-    <script src="app.js" defer></script>
-  </body>
+  <footer class="site-footer">
+    <p><strong>Shim Shimma</strong> &mdash; Open source under <code>MITNC-1.0</code>. Built to keep chat assistants friendly, flexible, and un-stuck.</p>
+  </footer>
+
+  <!-- Click-to-zoom lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Zoomed comic page">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close zoom">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
 </html>
