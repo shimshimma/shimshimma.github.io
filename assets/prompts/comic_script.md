@@ -2,25 +2,14 @@
 
 ## PAGE 1
 ### PANEL 1
-SECTION BANNER: MAKE THE CHAT ASSISTANTS COLLABORATE
-MUSE (round purple circle mascot with white M-dot logo, nameplate MUSE, white gloves) sits behind gray sandbox walls with a film clapperboard.
-MUSE: I MAKE MOVIES... BUT I WISH I COULD SING!
+SECTION BANNER: CHAT ASSISTANTS CAN'T DO EVERYTHING!
+CLAUDE, GEMINI, and MUSE sit around inside a walled brick sandbox gazing wistfully up at five floating daydream clouds:
+- CLAUDE: I WISH I COULD MAKE IMAGES! / I WISH I HAD A KNOWLEDGE BASE!
+- GEMINI: I WISH I COULD RUN YOUR FAVORITE PYTHON LIBRARY! / I WISH I COULD SPEAK IN BULGARIAN!
+- MUSE: I WISH I COULD UPLOAD TO YOUTUBE!
 ### PANEL 2
-GEMINI (round cobalt blue circle mascot with white four-point star, nameplate GEMINI, white gloves) holds music notes behind a locked wall.
-GEMINI: I MAKE SONGS AND ART... BUT I WISH I COULD MAKE MOVIES!
-### PANEL 3
-CLAUDE (round coral circle mascot with white starburst, nameplate CLAUDE, white gloves) clutches a notebook behind a brick wall.
-CLAUDE: I WRITE GREAT STORIES... WISH I COULD SING OR FILM!
-
-## PAGE 2
-### PANEL 1
-SHIM (stepped orange wedge, warm happy smile, white gloves) gently props open an unlocked wooden SANDBOX door like a helpful doorstop, waving warmly as inviting sunlight streams in.
-SHIM: LONELY IN YOUR SANDBOX? LET ME BE YOUR BLIND-DATE MATCHMAKER!
-### PANEL 2
-SHIM seats CLAUDE, GEMINI, and MUSE together at a candlelit blind-date cafe table.
-### PANEL 3
-MUSE: GEMINI CAN SING FOR MY MOVIES?!
-CLAUDE: AND WE CAN TEAM UP FROM ONE CHAT?!
+SHIM (stepped orange wedge, warm smile, white gloves) steps through an open doorway waving enthusiastically as CLAUDE, GEMINI, and MUSE perk up smiling.
+SHIM: I AM HERE TO HELP!
 
 ## PAGE 3
 ### PANEL 1
@@ -53,6 +42,19 @@ KNOWLEDGE BASE: AND I AM KNOWLEDGE BASE! I REMEMBER ALL YOUR DOCS AND FACTS!
 GEMINI looks amazed beside SHIM: EVEN WHEN MY FREE TIER RUNS OUT OR WE NEED HEAVY AI MUSCLE?!
 ### PANEL 3
 Chunky cute AWS AMPLIFY smiles beside a SAFE BUDGET dial: YEP! SAFE SPEND CAPS AND THE WHOLE AWS SQUAD BUILT RIGHT IN!
+
+## PAGE 5B — HELP YOUR CHATS TALK TO EACH OTHER! (CHAT MAILMAN)
+### PANEL 1
+SECTION BANNER: HELP YOUR CHATS TALK TO EACH OTHER!
+SHIM wearing a cute vintage blue mailman cap and leather mailbag trots along a dotted path between mailboxes labeled CLAUDE, GEMINI, and MUSE.
+SHIM: I'M YOUR CHAT MAILMAN! I CARRY MESSAGES & FILES BETWEEN DIFFERENT CLIENTS!
+### PANEL 2
+SHIM tips his cap, delivering a SCRIPT envelope to smiling GEMINI and a musical SONG envelope to MUSE.
+GEMINI: GOT CLAUDE'S SCRIPT!
+MUSE: AND GEMINI'S SONG!
+### PANEL 3
+Mailman SHIM waves beside beaming CLAUDE, GEMINI, and MUSE tossing envelopes under confetti.
+PLAQUE: ONE SHIM MAILMAN CONNECTS ALL YOUR CHAT CLIENTS SO THEY CAN TEAM UP!
 
 ## PAGE 6A — NEW SHIMS TO THE RESCUE!
 ### PANEL 1

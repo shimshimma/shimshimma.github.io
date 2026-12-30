@@ -47,17 +47,11 @@ Every page below carries full, accurate alt text and a concise story + technical
 
 **Story & takeaway:** Introduces **Shim** as a simple, humble doorstop wedge—not a sprawling autonomous agent framework, not a brittle prompt hack, just the missing external capability layer that sits outside your chat sandbox and unlocks superpowers via MCP.
 
-### Page 1 — Make the Chat Assistants Collaborate (`01-sandboxes.jpg`)
+### Page 1 — Chat Assistants Can't Do Everything! (`01-sandboxes.jpg`)
 
-![Vintage comic page titled 'MAKE THE CHAT ASSISTANTS COLLABORATE — EACH AI IS GREAT AT ONE THING, BUT STUCK ALONE IN ITS OWN SANDBOX!' Purple Muse waves a movie clapperboard beside a tripod camera and toy shovel in a brick sandbox ('I MAKE MOVIES... BUT I WISH I COULD SING!'); cobalt-blue Gemini clutches sheet music behind iron bars and rusted chains ('I MAKE SONGS AND ART... BUT I WISH I COULD MAKE MOVIES!'); coral Claude sits in the sand beside an inkwell holding a spiral notebook ('I WRITE GREAT STORIES... WISH I COULD SING OR FILM!').](assets/comic/01-sandboxes.jpg)
+![Vintage two-panel comic page titled 'CHAT ASSISTANTS CAN'T DO EVERYTHING!' Labeled coral Claude, cobalt Gemini, and purple Muse sit together inside a brick sandbox gazing wistfully up at five daydream clouds: above Claude, 'I WISH I COULD MAKE IMAGES!' and 'I WISH I HAD A KNOWLEDGE BASE!'; above Gemini, 'I WISH I COULD RUN YOUR FAVORITE PYTHON LIBRARY!' and 'I WISH I COULD SPEAK IN BULGARIAN!'; above Muse, 'I WISH I COULD UPLOAD TO YOUTUBE!' Lower panel: cheerful orange wedge Shim steps through an open sunlit doorway waving warmly: 'I AM HERE TO HELP!' as all three perk up grinning.](assets/comic/01-sandboxes.jpg)
 
-**Story & takeaway:** Visualizes the core everyday friction of modern AI chat apps: each model excels at a different modality (writing, music/art, video), yet platform sandboxes keep them isolated from each other.
-
-### Page 2 — The Friendly Sandbox Matchmaker (`02-matchmaker.jpg`)
-
-![Vintage three-panel comic page showing Shim gently propping open an unlocked sunlit wooden 'SANDBOX' door like a helpful doorstop ('LONELY IN YOUR SANDBOX? LET ME BE YOUR BLIND-DATE MATCHMAKER!'), then draping a waiter towel over one arm to seat labeled Claude, Gemini, and Muse around a candlelit red-checkered cafe table. Below, Muse beams 'GEMINI CAN SING FOR MY MOVIES?!' while Gemini smiles in the center and Claude grins 'AND WE CAN TEAM UP FROM ONE CHAT?!'](assets/comic/02-matchmaker.jpg)
-
-**Story & takeaway:** Rather than replacing your favorite chat app, Shim Shimma politely props the door open so **Claude**, **Gemini**, and **Muse** can collaborate inside a single conversation.
+**Story & takeaway:** Broadens the problem beyond collaboration alone—every chat assistant hits real-world capability gaps (images, knowledge bases, custom libraries, spoken languages, YouTube uploads), and **Shim** shows up to bridge them.
 
 ### Page 3 — Bring in the AWS Squad! (`03-aws-squad.jpg`)
 
@@ -76,6 +70,12 @@ Every page below carries full, accurate alt text and a concise story + technical
 ![Vintage stage-show comic page titled 'BRING IN MORE MODELS!' Beneath red velvet curtains and confetti, blue circuit-brain Bedrock in a plaid blazer and red bowtie introduces ten adorable pet-friend models with ribbon nameplates: OpenAI Astra, Claude Fable, Amazon Ergo, Grok, Kimi, GLM, Stability, DeepSeek, Gwen, and Mistral ('HI, I'M BEDROCK! NEED MORE FRIENDS? MEET MY CUTE MODEL BUDDIES!'). Bottom-left diamond panel: Gemini gasps in delight beside Shim ('WOAH, I CAN EVEN DO WORK WHEN MY USAGE RUNS OUT!'). Bottom-right diamond panel: retro switchboard mascot OpenRouter waves from a doorway ('I'M ALSO AVAILABLE TOO!') beside two green-accented NVIDIA Models puppies.](assets/comic/05-bedrock-buddies.jpg)
 
 **Story & takeaway:** Multi-model resilience through **Amazon Bedrock** and optional **OpenRouter** routing—when one chat hits a usage cap or needs a second opinion, your shim server seamlessly delegates to another model family.
+
+### Chat Mailman — Help Your Chats Talk to Each Other! (`05b-mailman.jpg`)
+
+![Vintage three-panel comic page titled 'HELP YOUR CHATS TALK TO EACH OTHER!' Upper-left panel: orange wedge Shim in a vintage blue mailman cap and leather mailbag trots between mailboxes labeled 'CLAUDE', 'GEMINI', and 'MUSE' ('I'M YOUR CHAT MAILMAN! I CARRY MESSAGES & FILES BETWEEN DIFFERENT CLIENTS!'). Upper-right panel: mailman Shim tips his cap while passing 'SCRIPT' and 'SONG' envelopes between Claude, Gemini ('GOT CLAUDE'S SCRIPT!'), and Muse ('AND GEMINI'S SONG!'). Bottom panel: Shim waves while Claude, Gemini, and Muse toss envelopes under confetti above a yellow plaque: 'ONE SHIM MAILMAN CONNECTS ALL YOUR CHAT CLIENTS SO THEY CAN TEAM UP!'](assets/comic/05b-mailman.jpg)
+
+**Story & takeaway:** After introducing the AWS Squad and extra models, **Shim** acts like a friendly mailman—relaying messages, scripts, and generated files cleanly between separate chat clients (`Claude`, `Gemini`, `Muse`, or any MCP client) so they can actually collaborate.
 
 ### Page 6 — New Shims to the Rescue! (`06-new-shims.jpg`)
 
