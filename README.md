@@ -6,7 +6,7 @@
 
 Every AI chat assistant is brilliant in its own corner—and hilariously stranded in its own sandbox. **Shim Shimma** is an open-source, self-hosted **Model Context Protocol (MCP)** server that deploys straight from GitHub onto **AWS Amplify Gen 3**, giving Claude, Gemini, Muse, or any MCP client a shared toolbox outside the sandbox: cross-assistant collaboration, native AWS cloud features, fallback models across Bedrock and OpenRouter, and brand-new shims built from your own libraries, OAuth-safe APIs, and AI models.
 
-This repo hosts the **Shim Shimma** illustrated explainer site—an 8-page vintage four-color newsprint comic with full screen-reader accessibility descriptions, inline feature expanders, and a step-by-step **Deploy to AWS Amplify** guide.
+This repo hosts the **Shim Shimma** illustrated explainer site—a 9-page vintage four-color newsprint comic with full screen-reader accessibility descriptions, inline feature notes, and a step-by-step **Deploy to AWS Amplify** guide.
 
 ---
 
@@ -19,7 +19,7 @@ Spinning up a personal MCP server shouldn't require a Kubernetes degree or babys
 - **Permanent HTTPS endpoint** (`https://<your-app>.amplifyapp.com/api/mcp`) that chat connectors won't forget mid-conversation.
 - **Amazon Cognito OAuth with real user groups**—proper authentication instead of tossing one bare API key everywhere.
 - **Built-in Amazon S3 storage** for durable outputs like Polly MP3 voiceovers, screenshots, images, and exports.
-- **Generous free-tier DynamoDB-backed state** for job runs, cached results, and safe spend caps with zero idle database babysitting.
+- **Managed Postgres database** for per-shim authorization (`public.shim_permissions` & `public.oauth_principals`) and state—keeping Cognito strictly for authentication.
 - **Per-key Amplify Secrets** so rotating one API key never means re-uploading an entire environment file.
 - **Native IAM reach into the AWS Squad**: **Amazon Bedrock**, **Amazon Polly**, **AWS Quick**, **Strands Agents**, **AgentCore**, **Amazon SageMaker**, **Knowledge Bases**, **Amazon OpenSearch**, **AWS Lambda**, **AWS Step Functions**, **Amazon Transcribe**, and **Amazon Rekognition**.
 
@@ -83,6 +83,12 @@ Every page below carries full, accurate alt text and a concise story + technical
 
 **Story & takeaway:** Extensibility is the whole point—pair any AI model with newly released Python or JavaScript libraries to ship fresh MCP tools quickly instead of waiting on native chat-app releases.
 
+### What Does Shim Shimma Provide? — The Connector (`06b-connector.jpg`)
+
+![Vintage three-panel comic page titled 'WHAT DOES SHIM SHIMMA PROVIDE?' with red subtitle ribbon: 'IT'S A CONNECTOR — MAKES ALL THE SHIM WORK HAPPEN!' Upper-left panel: orange wedge Shim routes glowing arrows at a switchboard between Claude, Gemini, Muse, tiny colorful shims, and an 'S3 FILES' cabinet ('IT'S A CONNECTOR! IT RUNS YOUR TASKS, COORDINATES FLOWS & HANDLES FILE STORAGE!'). Upper-right panel: AWS Amplify points at a 'RUN HISTORY' board lined with green checkmarks while goggled golden Lab Shimmy wags ('SEE ALL YOUR RUNS & HISTORY IN ONE PLACE!'). Bottom panel: Shim flips 'ON'/'OFF' switches on a 'SHIMS' console beside 'UPLOAD', 'DOWNLOAD', and a golden 'PERMISSIONS' shield while colorful shims cheer: 'ENABLE, DISABLE, UPLOAD, DOWNLOAD & SET SHIM PERMISSIONS—MADE EASY!'](assets/comic/06b-connector.jpg)
+
+**Story & takeaway:** Shows what the **Shim Shimma** connector actually does day-to-day—executing tasks, coordinating flows, storing files in S3, keeping unified run history in one place, and letting you enable, disable, upload, download, and manage per-shim permissions from `/studio`.
+
 ### Page 7 — Ready to Try? Deploy on Amplify! (`07-finale.jpg`)
 
 ![Borderless confetti-filled vintage comic finale spread starring giant foreground hero Shim waving beneath a jagged speech burst reading: 'READY TO TRY? DEPLOY YOUR OWN SHIM SHIMMA ON AMPLIFY!' Behind Shim, the entire cast returns label-free: Claude, Gemini, Muse, AWS Amplify, AWS Quick, Polly, and Bedrock in a red bowtie, accompanied by the five AWS service buddies (OpenSearch and Lambda at bottom-left beside Amplify; Step Functions, Transcribe, and Rekognition at bottom-right beside Bedrock), and the four matching titans towering across the sunlit stone archway in back (Strands Agents, Agent Core, SageMaker, and Knowledge Base). Bottom ribbon banner: 'SHIM SHIMMA, HERE TO HELP YOU SHIM IT UP!'](assets/comic/07-finale.jpg)
@@ -103,7 +109,7 @@ Full guide: **[deploy.html](deploy.html)** &bull; One-click console launch: **[D
 
 ## Repository Structure
 
-- `index.html` — 8-page illustrated comic (**Meet the Shim!** + Pages 1–7) with full screen-reader accessibility descriptions, persistent hackathon banner, inline expandable notes (**AMPLIFY MAKES THE BEST MCP SERVERS** and **Meet Shimmy the AI Studio Shim Lab!**), and a **Deploy to Amplify** CTA.
+- `index.html` — 9-page illustrated comic (**Meet the Shim!** + Pages 1–7, including **What Does Shim Shimma Provide?**) with full screen-reader accessibility descriptions, persistent hackathon banner, inline float-wrapped notes (**AMPLIFY MAKES THE BEST MCP SERVERS** and **Meet Shimmy the AI Studio Shim Lab!**), and a **Deploy to Amplify** CTA.
 - `deploy.html` — Separate step-by-step **Deploy to AWS Amplify** guide.
 - `assets/comic/00-cover.jpg` .. `07-finale.jpg` — Final 8-page vintage four-color newsprint comic set (`832×1248`).
 - `assets/why-amplify-handshake.jpg` & `assets/shimmy-lab.jpg` — Mascot illustrations used inside the inline expandable sections.

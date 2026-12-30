@@ -81,6 +81,19 @@ Celebration splash under confetti: orange SHIM, SHIMMY, colorful teal, purple, y
 BANNER: BRING YOUR OWN ADVENTURE!
 RIBBON: MIX APIS, AI & LIBRARIES INTO WHATEVER YOU DREAM UP!
 
+## PAGE 6C — WHAT DOES SHIM SHIMMA PROVIDE? (THE CONNECTOR)
+### PANEL 1
+SECTION BANNER: WHAT DOES SHIM SHIMMA PROVIDE?
+SUBTITLE RIBBON: IT'S A CONNECTOR — MAKES ALL THE SHIM WORK HAPPEN!
+SHIM operates a vintage mission-control switchboard routing glowing arrows between CLAUDE, GEMINI, MUSE, colorful shims, and an S3 FILES storage cabinet.
+SHIM: IT'S A CONNECTOR! IT RUNS YOUR TASKS, COORDINATES FLOWS & HANDLES FILE STORAGE!
+### PANEL 2
+Chunky orange AWS AMPLIFY points at a RUN HISTORY wall board showing green checkmarks while goggled golden-lab pup SHIMMY wags happily.
+AWS AMPLIFY: SEE ALL YOUR RUNS & HISTORY IN ONE PLACE!
+### PANEL 3
+SHIM flips big ON/OFF toggle switches on a SHIMS control desk beside UPLOAD, DOWNLOAD, and a golden PERMISSIONS shield while colorful shims cheer.
+PLAQUE: ENABLE, DISABLE, UPLOAD, DOWNLOAD & SET SHIM PERMISSIONS—MADE EASY!
+
 ## PAGE 7
 ### PANEL 1
 SHIM and chunky cute AWS AMPLIFY pull levers on a glowing NEW SHIMS machine (WHOOSH! POP!) producing cool new features—a 3D stop-motion toy, a live browser window, a Quick flow chart, and Polly audio waves—while CLAUDE cheers: COOL NEW FEATURES RIGHT INSIDE CHAT—NO WAITING FOR UPDATES!

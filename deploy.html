@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#191614" />
   <title>Deploy to AWS Amplify Guide — Shim Shimma</title>
   <meta name="description" content="An honest, practical guide to deploying Shim Shimma on AWS Amplify Gen 3—exact repo files for Codex/Antigravity, AWS console URLs, manual secret editing, curl tests, and Cognito + Postgres permissions." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -146,11 +147,41 @@ curl -sf -X POST https://&lt;your-amplify-domain&gt;/api/mcp \
               <li><code>shim-protected</code> &mdash; protected/sensitive shims</li>
               <li><code>shim-admin</code> &mdash; unlocks full <code>/studio</code> management, authoring shims, and mutating admin actions</li>
             </ul>
-            <p>Assign yourself (or another user) to a group either in the <a href="https://console.aws.amazon.com/cognito/v2/idp/user-pools" target="_blank" rel="noopener">Cognito User Pools console</a> (your User Pool &rarr; <strong>Groups</strong>) or via CLI:</p>
-            <pre class="guide-pre"><code>aws cognito-idp admin-add-user-to-group \
+            <p>Create each OAuth user, assign them to a group, and convert their expiring temporary password (<code>FORCE_CHANGE_PASSWORD</code>) to a permanent <code>CONFIRMED</code> password using the AWS Cognito Users API (<code>aws cognito-idp</code>) either in the <a href="https://console.aws.amazon.com/cognito/v2/idp/user-pools" target="_blank" rel="noopener">Cognito User Pools console</a> (your User Pool &rarr; <strong>Users</strong> / <strong>Groups</strong>) or via CLI:</p>
+            <pre class="guide-pre"><code># 1. Create the RBAC group (repeat for shim-viewer, shim-free, shim-paid, shim-protected as needed)
+aws cognito-idp create-group \
   --user-pool-id &lt;USER_POOL_ID&gt; \
-  --username &lt;USERNAME&gt; \
-  --group-name shim-admin</code></pre>
+  --region us-east-1 \
+  --group-name shim-admin
+
+# 2. Create the OAuth user (--message-action SUPPRESS skips sending a temp-password email)
+aws cognito-idp admin-create-user \
+  --user-pool-id &lt;USER_POOL_ID&gt; \
+  --region us-east-1 \
+  --username &lt;user@example.com&gt; \
+  --user-attributes Name=email,Value=&lt;user@example.com&gt; Name=email_verified,Value=true \
+  --message-action SUPPRESS
+
+# 3. Assign the user to a group
+aws cognito-idp admin-add-user-to-group \
+  --user-pool-id &lt;USER_POOL_ID&gt; \
+  --region us-east-1 \
+  --username &lt;user@example.com&gt; \
+  --group-name shim-admin
+
+# 4. Change the temporary password to a permanent (non-temporary) password
+aws cognito-idp admin-set-user-password \
+  --user-pool-id &lt;USER_POOL_ID&gt; \
+  --region us-east-1 \
+  --username &lt;user@example.com&gt; \
+  --password '&lt;STRONG_PASSWORD&gt;' \
+  --permanent
+
+# 5. Verify UserStatus is CONFIRMED (and look up UUID Username if assigned)
+aws cognito-idp list-users \
+  --user-pool-id &lt;USER_POOL_ID&gt; \
+  --region us-east-1</code></pre>
+            <p>Keep the password in single quotes so characters like <code>!</code> or <code>$</code> are passed literally, and ensure it satisfies your pool's password policy (default: at least 8 characters with uppercase, lowercase, a number, and a symbol).</p>
             <p>For fine-grained, per-shim rules (<code>access_class</code>, <code>min_role</code>, <code>paid_min_role</code>, <code>allow_anonymous</code>, and <code>required_scopes</code>), everything lives in <code>public.shim_permissions</code>—manage it inside <code>https://&lt;your-amplify-domain&gt;/studio</code> once your user is in <code>shim-admin</code>, or ask your desktop agent to follow <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md" target="_blank" rel="noopener"><code>docs/auth-and-database.md</code></a>.</p>
           </div>
         </li>
