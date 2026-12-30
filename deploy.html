@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Deploy to AWS Amplify Guide — Shim Shimma</title>
-  <meta name="description" content="Step-by-step guide to deploying your own Shim Shimma MCP server from GitHub onto AWS Amplify Gen 3." />
+  <meta name="description" content="An honest, practical guide to deploying Shim Shimma on AWS Amplify Gen 3—exact repo files for Codex/Antigravity, AWS console URLs, manual secret editing, curl tests, and Cognito + Postgres permissions." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,11 @@
   <main class="page-wrap page-wrap-guide">
     <article class="guide-article">
       <h1>Deploy Shim Shimma to AWS Amplify</h1>
-      <p class="guide-lead">Spin up your own personal MCP server on AWS Amplify Gen 3—complete with a permanent HTTPS URL, Cognito OAuth, S3 storage, a DynamoDB-backed database, and per-key secret management.</p>
+      <p class="guide-lead">Not gonna lie: even though AWS Amplify has a pretty solid set of UI components, you're better off using a desktop AI agent for this. There are a ton of secrets and moving pieces to wire up—especially Amazon Cognito—that are a real pain in the butt to configure by hand.</p>
+
+      <aside class="guide-callout" aria-label="Important AWS account warning">
+        <p><strong>Heads-up — don't do this on a real corporate AWS account.</strong> You'll be creating Cognito user pools, OAuth clients, IAM permissions, S3 buckets, and individual secrets. Spin up a personal free AWS account at <a href="https://aws.amazon.com/free/" target="_blank" rel="noopener">aws.amazon.com/free</a> instead.</p>
+      </aside>
 
       <div class="deploy-hero-box">
         <div class="endpoint-meta">
@@ -55,27 +59,102 @@
         <li class="guide-step">
           <span class="step-num">1</span>
           <div>
-            <h2>Launch from GitHub in AWS Amplify</h2>
-            <p>Click <strong>Deploy on AWS Amplify</strong> above to fork or connect the repository and deploy the Amplify Gen 3 stack directly into your AWS account.</p>
+            <h2>Get a Free Personal AWS Account &amp; Local <code>aws login</code></h2>
+            <p>Grab a personal sandbox account at <a href="https://aws.amazon.com/free/" target="_blank" rel="noopener">aws.amazon.com/free</a> (again, skip your real corporate account). Shim Shimma targets <strong>AWS Amplify Gen 3 only</strong> (<code>amplify.jsonc</code> + <code>aws amplifygen3</code>)—do not mix it with Gen 2 (<code>npx ampx</code>) or Gen 1 (<code>amplify push</code>).</p>
+            <p>Make sure you have <strong>Node.js &ge; 22</strong> (22.12+ recommended) and the latest <strong>AWS CLI v2</strong>, then authenticate locally and confirm access:</p>
+            <pre class="guide-pre"><code>aws login
+aws amplifygen3 app list</code></pre>
           </div>
         </li>
+
         <li class="guide-step">
           <span class="step-num">2</span>
           <div>
-            <h2>Add Optional Secrets One by One</h2>
-            <p>Open Amplify's Secrets panel and drop in only the keys you want (OpenRouter, Bedrock, Polly, etc.) individually—no full-file re-uploads.</p>
+            <h2>Point Your Desktop AI Agent at the Exact Repo Guides</h2>
+            <p>Clicking <strong>Deploy on AWS Amplify</strong> above works as-is for a pretty nice chat client bridge and a few built-in features like browser website recording. If you want to safely do more robust work—proper permissions, Cognito OAuth, S3/Bedrock integrations, and secrets—clone the repo and point a desktop AI agent at it (tested with both the <strong>free tier of Codex</strong> and <strong>Antigravity</strong>).</p>
+            <p>Point your agent straight at these exact files in <code>shimshimma/shimshimma</code>:</p>
+            <ul class="guide-list">
+              <li><a href="https://github.com/shimshimma/shimshimma/blob/main/docs/deploy-amplify.md" target="_blank" rel="noopener"><code>docs/deploy-amplify.md</code></a> — Complete Amplify Gen 3 install, fork retargeting (<code>npm run configure</code>), S3 &amp; Bedrock integrations, secrets workflow, and verification steps.</li>
+              <li><a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md" target="_blank" rel="noopener"><code>docs/auth-and-database.md</code></a> — Complicated Cognito Hosted UI OAuth setup, callback/sign-out URLs, Cognito groups, and Postgres <code>shim_permissions</code>.</li>
+              <li><a href="https://github.com/shimshimma/shimshimma/blob/main/docs/SECURITY.md" target="_blank" rel="noopener"><code>docs/SECURITY.md</code></a> &amp; <a href="https://github.com/shimshimma/shimshimma/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a> — Security rules, secret handling, and agent guardrails (no committing <code>.env*</code> or <code>.secrets/</code>).</li>
+            </ul>
+            <p>Copy-ready prompt to paste into Codex or Antigravity:</p>
+            <div class="guide-prompt-box">
+              Read <code>AGENTS.md</code>, <code>docs/deploy-amplify.md</code>, <code>docs/auth-and-database.md</code>, and <code>docs/SECURITY.md</code>. Deploy this fork to AWS Amplify Gen 3 in my active <code>aws login</code> account, wire up Cognito OAuth callbacks, S3, and Bedrock, guide me through setting secrets with <code>--secret</code> without printing values, and verify <code>/health</code>, OAuth metadata, and <code>/api/mcp</code>.
+            </div>
           </div>
         </li>
+
         <li class="guide-step">
           <span class="step-num">3</span>
           <div>
-            <h2>Connect Your Chat Client</h2>
-            <p>Copy your live <code>https://&lt;your-app&gt;.amplifyapp.com/api/mcp</code> URL into Claude, Gemini, Muse, or any MCP-compatible chat assistant and sign in with Cognito OAuth.</p>
+            <h2>Where to Find Everything in AWS &amp; Edit Secrets by Hand</h2>
+            <p>Expect the Cognito OAuth and secrets wiring to be the trickiest part. Here are the exact AWS Console URLs where everything lives once deployed:</p>
+            <ul class="guide-list">
+              <li><strong>Amplify Apps (hosting, domains, build logs, Secrets UI):</strong> <a href="https://console.aws.amazon.com/amplify/apps" target="_blank" rel="noopener">console.aws.amazon.com/amplify/apps</a></li>
+              <li><strong>Cognito User Pools (users, groups, OAuth callbacks):</strong> <a href="https://console.aws.amazon.com/cognito/v2/idp/user-pools" target="_blank" rel="noopener">console.aws.amazon.com/cognito/v2/idp/user-pools</a> — make sure your Callback URL is <code>https://&lt;your-origin&gt;/api/mcp/oauth/cognito/callback</code> and Sign-out URL is <code>https://&lt;your-origin&gt;/</code>.</li>
+              <li><strong>S3 Buckets (media storage, encryption, CORS):</strong> <a href="https://s3.console.aws.amazon.com/s3/buckets" target="_blank" rel="noopener">s3.console.aws.amazon.com/s3/buckets</a></li>
+              <li><strong>Amazon Bedrock Console (enable Marketplace models once in the playground):</strong> <a href="https://console.aws.amazon.com/bedrock/home" target="_blank" rel="noopener">console.aws.amazon.com/bedrock/home</a></li>
+            </ul>
+            <p><strong>To edit secrets by hand in the UI:</strong> open your app at <a href="https://console.aws.amazon.com/amplify/apps" target="_blank" rel="noopener">console.aws.amazon.com/amplify/apps</a> &rarr; <strong>Secrets</strong> / <strong>Environment variables</strong>, edit individual keys one at a time, and trigger a redeploy.</p>
+            <p><strong>To edit secrets by hand via CLI:</strong></p>
+            <pre class="guide-pre"><code># Plaintext variable
+aws amplifygen3 var set AMPLIFY_APP_ORIGIN https://&lt;your-app&gt;.amplifyapp.com -e production
+
+# Secret value (ALWAYS pass --secret so you don't downgrade it to plaintext!)
+aws amplifygen3 var set OPERATOR_SESSION_SECRET --secret -e production
+
+# Redeploy so updated variables and secrets take effect
+aws amplifygen3 deploy -e production</code></pre>
+            <p><strong>Two easy gotchas:</strong> re-setting an existing secret <em>without</em> <code>--secret</code> silently downgrades it to plaintext, and variable/secret changes only take effect on the <strong>next deploy</strong>. Never commit <code>.env*</code>, <code>.secrets/</code>, <code>amplify.local.json</code>, or <code>.amplify/</code>.</p>
+          </div>
+        </li>
+
+        <li class="guide-step">
+          <span class="step-num">4</span>
+          <div>
+            <h2>How to Test Your Deployment</h2>
+            <p>Before deploying from your machine, run the repo's built-in checks:</p>
+            <pre class="guide-pre"><code>npm run lint:rules
+npm run verify</code></pre>
+            <p>After deploying, run these live <code>curl</code> smoke tests against your Amplify domain (replace <code>&lt;your-amplify-domain&gt;</code> with your live host, e.g. <code>main.d12345678.amplifyapp.com</code>):</p>
+            <pre class="guide-pre"><code># 1. Health check
+curl -sSI https://&lt;your-amplify-domain&gt;/health
+
+# 2. OAuth metadata endpoints
+curl -sf https://&lt;your-amplify-domain&gt;/.well-known/oauth-protected-resource
+curl -sf https://&lt;your-amplify-domain&gt;/.well-known/oauth-authorization-server
+
+# 3. MCP JSON-RPC initialize check
+curl -sf -X POST https://&lt;your-amplify-domain&gt;/api/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc": "2.0", "method": "initialize", "params": {}, "id": 1}'</code></pre>
+            <p>Then do an end-to-end check: sign in at <code>https://&lt;your-amplify-domain&gt;/studio</code>, connect <code>https://&lt;your-amplify-domain&gt;/api/mcp</code> in Claude, Gemini, Muse, or another MCP client, and test a free shim before testing protected or paid shims.</p>
+          </div>
+        </li>
+
+        <li class="guide-step">
+          <span class="step-num">5</span>
+          <div>
+            <h2>How to Set Permissions &amp; Cognito Groups Afterwards</h2>
+            <p>Shim Shimma separates <strong>authentication</strong> from <strong>authorization</strong>: <strong>Amazon Cognito</strong> only proves <em>who</em> you are, while <strong>Postgres</strong> decides <em>which shims</em> you can run.</p>
+            <p>The standard Cognito group hierarchy maps to default rows in <code>public.oauth_principals</code>:</p>
+            <ul class="guide-list">
+              <li><code>shim-viewer</code> &mdash; read-only baseline</li>
+              <li><code>shim-free</code> &mdash; free-tier shims</li>
+              <li><code>shim-paid</code> &mdash; paid-tier shims</li>
+              <li><code>shim-protected</code> &mdash; protected/sensitive shims</li>
+              <li><code>shim-admin</code> &mdash; unlocks full <code>/studio</code> management, authoring shims, and mutating admin actions</li>
+            </ul>
+            <p>Assign yourself (or another user) to a group either in the <a href="https://console.aws.amazon.com/cognito/v2/idp/user-pools" target="_blank" rel="noopener">Cognito User Pools console</a> (your User Pool &rarr; <strong>Groups</strong>) or via CLI:</p>
+            <pre class="guide-pre"><code>aws cognito-idp admin-add-user-to-group \
+  --user-pool-id &lt;USER_POOL_ID&gt; \
+  --username &lt;USERNAME&gt; \
+  --group-name shim-admin</code></pre>
+            <p>For fine-grained, per-shim rules (<code>access_class</code>, <code>min_role</code>, <code>paid_min_role</code>, <code>allow_anonymous</code>, and <code>required_scopes</code>), everything lives in <code>public.shim_permissions</code>—manage it inside <code>https://&lt;your-amplify-domain&gt;/studio</code> once your user is in <code>shim-admin</code>, or ask your desktop agent to follow <a href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md" target="_blank" rel="noopener"><code>docs/auth-and-database.md</code></a>.</p>
           </div>
         </li>
       </ol>
-
-      <!-- Add screenshots, troubleshooting tips, or custom deploy notes here -->
 
       <div class="guide-footer">
         <a class="ink-btn ink-btn-yellow" href="index.html">&larr; Back to Home</a>

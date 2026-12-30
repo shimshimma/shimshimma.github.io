@@ -155,7 +155,90 @@ body {
   font-size: 1.06rem;
   line-height: 1.7;
   color: #24201c;
+  margin: 0 0 22px;
+}
+
+.guide-callout {
+  background: #fff5d6;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 16px 18px;
   margin: 0 0 24px;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: #24201c;
+}
+
+.guide-callout p {
+  margin: 0;
+}
+
+.guide-article p a,
+.guide-article li a {
+  color: #b84214;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.guide-article p a:hover,
+.guide-article li a:hover {
+  color: var(--ink);
+}
+
+.guide-step > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.guide-step p + p {
+  margin-top: 10px;
+}
+
+.guide-list {
+  margin: 10px 0 14px;
+  padding-left: 20px;
+}
+
+.guide-list li {
+  margin-bottom: 6px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: #2f2a26;
+}
+
+.guide-prompt-box {
+  background: #fbf5e6;
+  border: 2px dashed var(--ink);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #24201c;
+}
+
+.guide-pre {
+  background: #231f1c;
+  color: #f6eedb;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 14px 16px;
+  margin: 12px 0 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.guide-pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
 }
 
 .guide-steps {
