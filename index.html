@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 
 <body>
@@ -79,30 +79,43 @@
       <section class="comic-note" id="how-it-works" aria-labelledby="how-it-works-heading">
         <h2 id="how-it-works-heading">How it works</h2>
         <div class="note-body">
-          <p><strong>Shim Shimma</strong> is a <strong>personal chat functionality server</strong>.</p>
-          <p>It lets you run snippets of code that
-            you control, easily adding the missing functionality you crave (<strong>Shims</strong>) to chats, skills,
-            and flows that run on your personal AI
-            assistants like Gemini, Claude, Muse, or AWS Quick.</p>
-          <p>Most personal AI assistants let you enhance tasks by
-            connecting to MCP servers via <strong>Connectors</strong>.</p>
+          <p><strong>Shim Shimma</strong> is a personal <a href="https://modelcontextprotocol.io/" target="_blank"
+              rel="noopener">MCP server</a> to add custom featuresfor your AI chats.</p>
+
+          <p>It lets you run code, library integrations and api calls you control securely
+            (<strong>Shims</strong>) to to chats, skills, and flows on <a href="https://gemini.google.com/"
+              target="_blank" rel="noopener">Gemini</a>, <a href="https://claude.ai/" target="_blank"
+              rel="noopener">Claude</a>, Muse, <a href="https://aws.amazon.com/quick/" target="_blank"
+              rel="noopener">AWS Quick, and others</a>.</p>
+          <p>
+            Personal Ai assistants are wild. Here is huge corporation handing you a free computer on your phone. No
+            fancy expensive rigs, no complicated agent setup.
+            Just you and the joy of AI in the Costco food court. </p>
+          <p>But so often you hit a functionality wall. Either tap
+            a million little clicks on your phone to try to pass a zip files to another
+            assistant or rage quit until you can home computer it. Shim Shimma tries to help you keep your flow inside
+            the
+            phone.
+          </p>
+          <p>
+            Most personal AI assistants let you
+            bridge those gaps by connecting to <a href="https://modelcontextprotocol.io/" target="_blank"
+              rel="noopener">MCP servers</a> via <a
+              href="deploy.html#deploying-clients"><strong>Connectors</strong></a>. And it's super well supported. </p>
           <div class="note-example">
             <p class="note-example-label">Example</p>
-            <p>On my free tier Gemini Agent, I click <strong>Customize &rarr; Connectors &rarr; Custom</strong>, paste
-              my
-              <code>/api/mcp</code> URL (or connect directly in chat where supported), and sign in with OAuth via AWS
-              Cognito.
-            </p>
+            <p>On my free-tier Gemini Agent, I click <strong>Customize &rarr; Connectors &rarr; Custom</strong>, paste
+              my <code>/api/mcp</code> URL (or connect directly in chat where supported), and sign in with OAuth via <a
+                href="https://aws.amazon.com/cognito/" target="_blank" rel="noopener">AWS Cognito</a>.</p>
             <p>That&rsquo;s it. Now I can say:</p>
             <ul class="note-prompts">
-              <li>&ldquo;Shim, create me a 10-second clip on Muse about the joys of life&rdquo; <span
+              <li>&ldquo;Shim, create me a 10-second clip on Muse about the joys of life.&rdquo; <span
                   class="note-prompt-tag">Delegate Shim</span></li>
               <li>&ldquo;Shim, do a text-to-speech MP3 in Bulgarian for &lsquo;Where are the keys to my
                 bimma?&rsquo;&rdquo; <span class="note-prompt-tag">Polly Shim</span></li>
             </ul>
-            <p>And bom shaka lacka! A movie clip and a mp3 file for me to use, where I couldn't before. Almost like
-              magic. Better
-              features lead to better conversations</p>
+            <p>And bom shaka lacka! A movie clip and an MP3 file for me to use, where I couldn&rsquo;t before. Almost
+              like magic. Better features lead to better conversations.</p>
           </div>
         </div>
       </section>
@@ -122,26 +135,6 @@
           </picture>
         </figure>
       </article>
-
-      <!-- Inline text block right under AWS Squad -->
-      <section class="comic-note" id="why-amplify" aria-labelledby="why-amplify-heading">
-        <h2 id="why-amplify-heading">Why AWS Amplify</h2>
-        <div class="note-body">
-          <figure class="comic-note-art">
-            <picture>
-              <source type="image/avif" srcset="assets/why-amplify-handshake.avif" />
-              <source type="image/webp" srcset="assets/why-amplify-handshake.webp" />
-              <img src="assets/why-amplify-handshake.jpg" width="720" height="480"
-                alt="Vintage four-color newsprint comic illustration of chunky golden-orange triangular-A robot AWS Amplify on the left and stepped bright-orange wedge mascot Shim in white gloves on the right leaning in for a celebratory handshake framed by black ink motion lines and golden sparkles."
-                loading="lazy" decoding="async" />
-            </picture>
-          </figure>
-          <p>Amplify Gen 3 gives you a static HTTPS <code>/api/mcp</code> endpoint, Amazon Cognito OAuth with user
-            groups, S3 storage, managed Postgres for per-shim permissions (<code>public.shim_permissions</code>), and
-            per-key server secrets—no tunnels or cluster ops.</p>
-          <p>See <a href="deploy.html">Deploy to Amplify</a> for CLI and agent setup.</p>
-        </div>
-      </section>
 
       <article class="comic-sheet" id="quick-and-polly">
         <figure class="sheet-frame">
@@ -201,7 +194,7 @@
               srcset="assets/comic/06-new-shims-480.webp 480w, assets/comic/06-new-shims.webp 848w"
               sizes="(max-width: 820px) calc(100vw - 20px), 788px" />
             <img src="assets/comic/06-new-shims.jpg" width="848" height="1264"
-              alt="Vintage three-panel comic page titled 'NEW SHIMS TO THE RESCUE!' Upper panel: cheerful orange wedge Shim stands beside a glowing golden shield-and-keyhole badge labeled 'OAUTH' guarding a locked 'SECRETS' vault box while smiling coral Claude and blue Gemini hold up permission slips, as Shim explains: 'CONNECT YOUR APIs WITHOUT LEAKING SECRETS! SHIMS USE OAUTH GROUPS TO MAKE SURE THEY'RE ABLE TO DO STUFF!' Middle diagonal lightning-split panel captioned 'ADD YOUR OWN LIBRARIES AND COMBINE FEATURES TO BUILD NEW SHIMS!': on the left track marked 'API + AI + LIBRARY', Shim snaps together glowing API, AI, and LIBRARY blocks; on the right track marked 'API + AI' and 'JUST A LIBRARY!', Shim and goggled golden Labrador Retriever Shimmy assemble blocks together. Bottom burst panel: sparkling multi-colored shims—teal, purple, yellow, coral-pink, and green—bounce and wave beside AWS Amplify and Shimmy beneath a speech bubble reading: 'DIFFERENT SHIMS, DIFFERENT SUPERPOWERS!'"
+              alt="Vintage three-panel comic page titled 'NEW SHIMS TO THE RESCUE!' Upper panel: cheerful orange wedge Shim stands beside a glowing golden shield-and-keyhole badge labeled 'OAUTH' guarding a locked 'SECRETS' vault box while smiling coral Claude and blue Gemini each hold up permission papers labeled 'SLIPS', as Shim explains: 'CONNECT YOUR APIs WITHOUT LEAKING SECRETS! SHIMS USE OAUTH GROUPS TO MAKE SURE THEY'RE ABLE TO DO STUFF!' Middle diagonal lightning-split panel captioned 'ADD YOUR OWN LIBRARIES AND COMBINE FEATURES TO BUILD NEW SHIMS!': on the left conveyor track marked 'API + AI + LIBRARY', Shim snaps together a green 'API' block, a blue 'AI' block, and a red 'LIBRARY' block; on the right conveyor track marked 'API + AI' and 'JUST A LIBRARY!', Shim and goggled golden Labrador Retriever Shimmy assemble a purple-and-orange 'API +' block onto blue 'API' and magenta 'AI' blocks while Shimmy places a green 'LIBRARY' toolbox block. Bottom burst panel: five sparkling multi-colored shims—a teal wedge, purple hexagon, yellow hexagon, coral-pink wedge, and green pentagon—bounce and wave beside chunky golden-orange AWS Amplify and waving lab-coated Shimmy beneath a speech bubble reading: 'DIFFERENT SHIMS, DIFFERENT SUPERPOWERS!'"
               loading="lazy" decoding="async" />
           </picture>
         </figure>
@@ -216,16 +209,22 @@
               <source type="image/avif" srcset="assets/shimmy-lab.avif" />
               <source type="image/webp" srcset="assets/shimmy-lab.webp" />
               <img src="assets/shimmy-lab.jpg" width="480" height="480"
-                alt="Vintage comic portrait of Shimmy, the AI Studio Shim Lab golden Labrador Retriever wearing retro cyan-tinted lab goggles on his forehead, a crisp white lab coat, and a bright-orange neckerchief, grinning tongue-out while holding up a tiny stepped orange wedge shim."
+                alt="Vintage four-color newsprint comic portrait of Shimmy, the AI Studio Shim Lab mascot—a cheerful golden Labrador Retriever wearing retro cyan-tinted lab goggles pushed up onto his forehead, a crisp white lab coat, and a bright-orange neckerchief, grinning tongue-out while proudly holding up a tiny stepped orange wedge shim like a fresh workshop prototype."
                 loading="lazy" decoding="async" />
             </picture>
           </figure>
-          <p>Prototype and test custom shims in AI Studio before deploying to Amplify. Combine an OAuth-scoped API, an
-            AI model, and external libraries—or wrap a library on its own.</p>
+          <p>Prototype and test custom shims in <a href="https://aistudio.google.com/" target="_blank" rel="noopener">AI
+              Studio</a> before deploying to <a href="https://aws.amazon.com/amplify/" target="_blank"
+              rel="noopener">AWS Amplify</a>. Combine an OAuth-scoped API, an AI model, and external libraries—or wrap a
+            library on its own.</p>
           <ol>
             <li>Pick an API, model, or library.</li>
-            <li>Define inputs, outputs, and required permissions, then test calls interactively.</li>
-            <li>Deploy the shim to Amplify so connected MCP clients can invoke it.</li>
+            <li>Define inputs, outputs, and required <a
+                href="https://github.com/shimshimma/shimshimma/blob/main/docs/auth-and-database.md" target="_blank"
+                rel="noopener">permissions</a>, then test calls interactively.</li>
+            <li><a href="deploy.html">Deploy the shim to Amplify</a> so connected <a
+                href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a> clients can invoke it.
+            </li>
           </ol>
         </div>
       </section>
@@ -245,6 +244,85 @@
           </picture>
         </figure>
       </article>
+
+
+      <!-- Inline Why AWS Amplify section -->
+      <section class="comic-note" id="why-amplify" aria-labelledby="why-amplify-heading">
+        <h2 id="why-amplify-heading">Why AWS Amplify</h2>
+        <div class="note-body">
+          <figure class="comic-note-art">
+            <picture>
+              <source type="image/avif" srcset="assets/why-amplify-handshake.avif" />
+              <source type="image/webp" srcset="assets/why-amplify-handshake.webp" />
+              <img src="assets/why-amplify-handshake.jpg" width="720" height="480"
+                alt="Vintage four-color newsprint comic illustration of chunky golden-orange triangular-A robot buddy AWS Amplify on the left and stepped bright-orange wedge mascot Shim wearing white cartoon gloves on the right leaning in for a celebratory handshake framed by black ink motion lines and golden sparkles—symbolizing hassle-free Amplify Gen 3 cloud hosting meeting personal MCP superpowers."
+                loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+          <p>It&rsquo;s actually super super hard to find an easy-to-deploy <a href="https://modelcontextprotocol.io/"
+              target="_blank" rel="noopener">MCP server</a> infrastructure that is free, has storage, a generous
+            database, and is secure.</p>
+          <ul class="why-reqs" aria-label="Key hosting requirements">
+            <li>Free tier</li>
+            <li>Object storage</li>
+            <li>Generous Postgres</li>
+            <li>Built-in OAuth</li>
+          </ul>
+          <div class="compare-list">
+            <div class="compare-card">
+              <div class="compare-card-head">
+                <span class="compare-name">Google AI Studio / GCP</span>
+                <span class="compare-tag">Paid GCS &middot; 1 MB Firestore</span>
+              </div>
+              <p>I love <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>. Most
+                of Shim Shimma is written in my $10 trial of Google Pro and Gemini Neon / Helium.
+
+                But
+                <a href="https://cloud.google.com/storage" target="_blank" rel="noopener">GCS storage</a> access is paid
+                <a href="https://cloud.google.com/run" target="_blank" rel="noopener">Cloud Run</a> tier only, and <a
+                  href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">Firestore</a> only
+                has a 1 megabyte limit on files, making it not work great for multimedia inputs. I also don't think the
+                oAuth in Google for MCP support group level permissions, but haven't checked.
+              </p>
+              <p>I&rsquo;m also a bit
+                worried deploying anything on Google that might lead me to lose my 20-year-old Gmail account, even
+                though I
+                know this is silly and unfounded.
+              </p>
+            </div>
+            <div class="compare-card">
+              <div class="compare-card-head">
+                <span class="compare-name">Vercel</span>
+                <span class="compare-tag">Postgres retired</span>
+              </div>
+              <p><a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a> just retired their Postgres
+                database support, whereas Amplify gives you a pretty enormous one.</p>
+            </div>
+            <div class="compare-card">
+              <div class="compare-card-head">
+                <span class="compare-name">Cloudflare Workers</span>
+                <span class="compare-tag">500 MB DB &middot; free Workers AI</span>
+              </div>
+              <p><a href="https://workers.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Workers</a> is
+                perhaps the closest other option for me, with a smaller 500 meg database. But with good access and
+                their <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Cloudflare
+                  Workers AI</a> was the actual free AI I could get working.</p>
+            </div>
+          </div>
+          <div class="why-verdict">
+            <p class="note-example-label">Why Amplify Gen 3?</p>
+            <p>Overall deploying an MCP server on <a href="https://aws.amazon.com/amplify/" target="_blank"
+                rel="noopener">Amplify</a> was actually pretty flawless. The command-based <a
+                href="https://aws.amazon.com/cli/" target="_blank" rel="noopener">AWS CLI tool</a> makes it really easy
+              to set up and put together all the infrastructure, and AWS is a powerhouse that has been around forever
+              with a zillion familiar tools for me. <a href="https://docs.aws.amazon.com/amplify/" target="_blank"
+                rel="noopener">Gen 3</a> ticks all the right boxes for me.</p>
+            <p><b>Note:</b>The only weird edge case I saw was that Cloudfront in Amplify has a 2k limit on urls. Cognito
+              plus the way Gemini connects oAuth makes this break. Like weird wtf type of bug.</p>
+          </div>
+        </div>
+      </section>
+
 
       <article class="comic-sheet" id="finale">
         <figure class="sheet-frame">
