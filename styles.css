@@ -376,36 +376,26 @@ pre.guide-pre code {
 .comic-note {
   width: 100%;
   padding: 24px 26px;
-  background: var(--surface);
+  background-color: #fbf5e6;
+  background-image: radial-gradient(rgba(25, 22, 20, 0.045) 1px, transparent 1px);
+  background-size: 12px 12px;
   border: 3px solid var(--ink);
   border-radius: 8px;
   box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
 }
 
-.comic-note-kicker {
-  display: inline-block;
-  font-family: "Patrick Hand", cursive, sans-serif;
-  font-size: 0.96rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.comic-note > h2 {
+  font-family: "Bangers", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.6vw, 2.1rem);
+  letter-spacing: 0.045em;
+  line-height: 1.1;
   color: var(--ink);
   background: var(--yellow);
-  border: 2px solid var(--ink);
-  border-radius: 5px;
-  padding: 2px 10px;
-  margin-bottom: 10px;
-  box-shadow: var(--shadow-sm);
-}
-
-.comic-note h2 {
-  font-family: "Bangers", Impact, sans-serif;
-  font-size: clamp(1.75rem, 3.8vw, 2.2rem);
-  letter-spacing: 0.03em;
-  line-height: 1.08;
-  padding-right: 0.08em;
-  text-wrap: balance;
-  margin: 0 0 14px;
-  color: var(--ink);
+  margin: -24px -26px 18px;
+  padding: 12px 26px 10px;
+  border-bottom: 3px solid var(--ink);
 }
 
 .comic-note-art {
@@ -414,8 +404,8 @@ pre.guide-pre code {
   margin: 4px 22px 12px 0;
   background: var(--paper);
   border: 2.5px solid var(--ink);
-  border-radius: 8px;
-  box-shadow: 0 3px 0 var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink);
   overflow: hidden;
 }
 
@@ -434,6 +424,15 @@ pre.guide-pre code {
   font-size: 1rem;
   line-height: 1.7;
   color: var(--ink-body);
+}
+
+.note-body strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.note-body :not(pre) > code {
+  border: 1.5px solid rgba(25, 22, 20, 0.35);
 }
 
 .note-body p {
@@ -455,6 +454,193 @@ pre.guide-pre code {
 
 .note-body li {
   margin-bottom: 6px;
+}
+
+.note-example {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-left: 6px solid var(--orange);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.note-example p {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.note-example p:last-child {
+  margin-bottom: 0;
+}
+
+.note-example .note-example-label {
+  display: inline-block;
+  font-family: "Bangers", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 2px 10px;
+  border-radius: 4px;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.note-body ul.note-prompts {
+  list-style: none;
+  padding-left: 0;
+  margin: 10px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-body ul.note-prompts li {
+  margin: 0;
+  padding: 10px 14px;
+  background: #fff9e6;
+  border: 2px solid var(--ink);
+  border-radius: 12px 12px 12px 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.note-prompt-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--surface);
+  background: var(--orange);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  vertical-align: 1px;
+}
+
+.how-shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.how-shots-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.how-more {
+  margin: 16px 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.how-more a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.how-more a:hover {
+  color: var(--blue-hover);
+}
+
+/* Deploying your clients screenshot guide */
+.client-guide {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2.5px solid var(--ink);
+}
+
+.client-guide > h2 {
+  font-family: "Bangers", Impact, sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 2.5rem);
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+  padding-right: 0.08em;
+  text-wrap: balance;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.client-guide-lead {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-body);
+  margin: 0 0 8px;
+}
+
+.client-block {
+  padding: 22px 0;
+  border-bottom: 1.5px solid rgba(25, 22, 20, 0.16);
+}
+
+.client-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.client-block h3 {
+  font-weight: 800;
+  font-size: 1.14rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.client-block p {
+  margin: 0 0 14px;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.shot-single {
+  max-width: 500px;
+}
+
+.shot-frame {
+  margin: 0;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+}
+
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-frame figcaption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 7px 10px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
 }
 
 /* Simple finale deploy CTA */
@@ -636,6 +822,17 @@ pre.guide-pre code {
     padding: 18px 16px;
   }
 
+  .comic-note > h2 {
+    margin: -18px -16px 14px;
+    padding: 10px 16px 8px;
+    border-bottom-width: 2.5px;
+  }
+
+  .note-example {
+    padding: 13px 14px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
   .comic-note-art {
     float: none;
     width: 100%;
@@ -645,6 +842,11 @@ pre.guide-pre code {
 
   .comic-note-art-compact {
     max-width: 190px;
+  }
+
+  .how-shots,
+  .shot-grid {
+    grid-template-columns: 1fr;
   }
 
   .guide-step {
