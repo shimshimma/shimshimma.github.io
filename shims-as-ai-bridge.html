@@ -50,15 +50,18 @@
       <h1 class="bridge-page-title">Using an MCP server to delegate AI calls to chat LLMs</h1>
 
       <figure class="simple-diagram-frame triptych-sheet bridge-diagram-frame">
-        <img
-          src="assets/shims-ai-bridge.png"
-          width="1408"
-          height="768"
-          alt="Diagram titled Shims are AI bridges: on the left is the Chat box with the LLM chip character; across the MCP Layer in the middle, the LLM sends Make Artifact to the Shim Library on the right. When the library needs AI, it sends an AI Request to the Switchboard, which passes yellow-highlighted Ask AI prompts back to the Chat LLM and receives ticketed replies. Once finished, the Switchboard sends the AI Response back to the Library, which returns the final Artifact to the Chat LLM."
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shims-ai-bridge.webp" />
+          <img
+            src="assets/shims-ai-bridge.png"
+            width="1344"
+            height="756"
+            alt="Detailed MCP inversion-of-control sequence diagram titled 'Shims are AI bridges': the Chat LLM on the left invokes a tool ('Make Artifact') across the MCP Layer to a Shim Library on the right. Whenever the library needs AI reasoning, it sends an OpenAI-compatible AI Request to an internal Switchboard, which pauses execution and returns an 'Ask AI' prompt back to the Chat LLM as a normal MCP tool response. After the user's chat model answers using its existing quota, the Switchboard resumes the paused library with the ticketed AI Response until the library finishes and returns the final Artifact."
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </picture>
         <figcaption class="bridge-callout">
           <span class="bridge-callout-line">YOUR CHAT&rsquo;S AI MODEL WITH EXTERNAL LIBRARIES NOT IN YOUR SANDBOX!</span>
         </figcaption>
@@ -83,16 +86,19 @@
           </div>
           <div class="aside-dialog-body">
             <figure class="aside-dialog-figure">
-              <img
-                src="assets/shims-hackathon-idea.png"
-                width="1344"
-                height="756"
-                alt="Cartoon illustration showing a chained brick wall labeled NO CAPACITY beside a tiny eyedropper labeled FREE TIER; in the center, the orange Shim mascot gets a lightbulb idea while the blue chat mascot waves from an open window on the right."
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source type="image/webp" srcset="assets/shims-hackathon-idea.webp" />
+                <img
+                  src="assets/shims-hackathon-idea.png"
+                  width="1344"
+                  height="756"
+                  alt="Illustration for 'How a hackathon headache led to this': a chained brick wall labeled 'NO CAPACITY' sits beside a tiny eyedropper labeled 'FREE TIER', illustrating strict rate limits and lockouts on free-tier LLM APIs (AWS Bedrock, Google Gemini, Oracle Generative AI, and OpenRouter). In the center, the Shim gets a lightbulb idea while the chat mascot waves from an open window—realizing the Shim can delegate reasoning directly to the LLM already powering the user's chat."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </figure>
-            <p>For this hackathon, I just wanted a quick video of a Shim talking to an external AI agent. Getting free, working AI right now is rough&mdash;<a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">AWS Bedrock</a>, <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Google Gemini</a>, and <a href="https://www.oracle.com/artificial-intelligence/generative-ai/" target="_blank" rel="noopener">Oracle Generative AI</a> lock down their models hard even on free tiers, and <a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a>&rsquo;s free models rarely have capacity. The only free API I got working was <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Cloudflare Workers AI</a>, and what you get there is pretty paltry.</p>
+            <p>For this hackathon, I just wanted a quick video of a Shim talking to an external AI agent. Getting free, working AI right now is rough&mdash;<a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">AWS Bedrock</a>, <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Google Gemini</a>, and <a href="https://www.oracle.com/artificial-intelligence/generative-ai/" target="_blank" rel="noopener">Oracle Generative AI</a> lock down their models hard even on free tiers, and <a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a>&rsquo;s free models rarely have capacity. (<a href="https://builder.aws.com/post/3Nys0zRb2PK90Kr7UYdbo7ho4mI_h/is-there-a-place-where-we-can-request-bedrock-access-for-this-hackathon" target="_blank" rel="noopener">Other hackathon users have also run into this issue</a>.) The only free API I got working was <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Cloudflare Workers AI</a>, and what you get there is pretty paltry.</p>
             <p>After fighting quotas way too long, it hit me: why jump through hoops for an external API when I can just use the chat&rsquo;s AI instead?</p>
           </div>
         </aside>
@@ -102,17 +108,20 @@
         <h2>How the OpenAI connector trick works</h2>
 
         <figure class="triptych-sheet bridge-inline-figure">
-          <img
-            src="assets/shims-openai-disguise.png"
-            width="1344"
-            height="756"
-            alt="Cartoon illustration of a code library book handing a request envelope to a switchboard wearing disguise glasses, fake nose, and mustache, while the orange Shim wedge hides behind holding up a wooden sign reading OPENAI."
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/webp" srcset="assets/shims-openai-disguise.webp" />
+            <img
+              src="assets/shims-openai-disguise.png"
+              width="1344"
+              height="756"
+              alt="Illustration of the OpenAI-compatible connector trick: an external code library hands a standard LLM request envelope to a switchboard wearing disguise glasses, nose, and mustache while Shim holds up an 'OPENAI' sign behind it. By pointing the library's OPENAI_API_KEY configuration at a local OpenAI-shaped shim endpoint, unmodified third-party libraries seamlessly route their AI calls back through MCP to the user's chat LLM."
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </figure>
 
-        <p>You don&rsquo;t have to rewrite external libraries to pull this off. Almost every modern AI tool lets you swap out the API address it talks to&mdash;usually just a <code>base_url</code> setting.</p>
+        <p>You don&rsquo;t have to rewrite external libraries to pull this off. Almost every modern AI tool lets you swap out the API address it talks to&mdash;usually just an <code>OPENAI_API_KEY</code> setting.</p>
 
         <p>Inside the Shim, you run a tiny local stand-in pretending to be an OpenAI endpoint. When a library tries to call an LLM, the connector catches the request, pauses the library, and sends that exact prompt back to your chat window as a normal tool response. Your chat bot (Gemini, Claude, Muse, whatever you&rsquo;re using) answers on your existing chat quota and sends it back on the next call. The connector wakes the library up with a standard OpenAI-shaped reply, and the library keeps chugging along with zero idea it&rsquo;s talking to a chat window.</p>
 

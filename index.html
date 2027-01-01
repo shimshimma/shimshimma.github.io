@@ -48,62 +48,91 @@
   <main class="triptych-main">
     <div class="container triptych-stack">
       <figure class="triptych-sheet" id="introducing">
-        <img
-          src="assets/shim-cover-v2.jpg"
-          width="1408"
-          height="768"
-          alt="Horizontal comic cover titled SHIM SHIMMA! with red ribbon reading ADD SUPER POWERS TO YOUR CHATS! On the left in a golden sunburst waves the orange ribbed doorstop wedge mascot Shim in white gloves and blue sneakers, flagged by a red arrow reading INTRODUCING THE SHIM! A yellow plaque reads YOUR OWN PRIVATE PERSONAL SERVER FOR AMAZING AI CHAT FEATURES."
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shim-cover-v2.webp" />
+          <img
+            src="assets/shim-cover-v2.jpg"
+            width="1376"
+            height="768"
+            alt="SHIM SHIMMA! cover banner introducing the Shim — an orange ribbed doorstop wedge mascot waving inside a sunburst beside a ribbon reading 'ADD SUPER POWERS TO YOUR CHATS!' and a plaque stating 'YOUR OWN PRIVATE PERSONAL SERVER FOR AMAZING AI CHAT FEATURES.' Shim Shimma is a self-hosted Model Context Protocol (MCP) server deployed on AWS Amplify Gen 3 that extends locked-down AI chat sandboxes with custom tools, credentials, and external libraries."
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </picture>
       </figure>
 
       <figure class="triptych-sheet" id="ai-bridges">
-        <img
-          src="assets/shims-external-libraries.png"
-          width="1408"
-          height="768"
-          alt="Diagram titled Shims let you use external libraries with your chat's AI: on the left, the blue chat mascot leans over a dashed CHAT box where the chip character labeled YOUR CHAT'S AI (highlighted in yellow) shakes hands with the orange Shim mascot in the center; on the right, Shim shakes hands with an EXTERNAL LIBRARIES code book inside a dashed box."
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shims-external-libraries.webp" />
+          <img
+            src="assets/shims-external-libraries.png"
+            width="1344"
+            height="756"
+            alt="Architecture diagram titled 'Shims let you use external libraries with your chat's AI': the chat client sandbox on the left connects to a remote Shim in the center, which bridges directly to external libraries outside the chat sandbox on the right. Instead of requiring a separate remote LLM API, the Shim delegates reasoning calls back to your chat's own AI model via MCP, keeping heavy dependencies portable across any MCP-compatible chat client."
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <figcaption class="bridge-callout">
           <a class="diagram-sublink diagram-sublink-highlight" href="shims-as-ai-bridge.html">How does it work? &rarr;</a>
         </figcaption>
       </figure>
 
       <figure class="triptych-sheet" id="secret-keepers">
-        <img
-          src="assets/shims-secret-keepers.png"
-          width="1408"
-          height="768"
-          alt="Diagram titled Shims are secret keepers: on the left, the Chat mascot sends requests (Publish to YouTube, Model Request, Text to Speech) to the Shim box in the center. Inside Shim, the API plug safely uses your API Key and IAM Profile to call YouTube, Bedrock, and Polly on the right without exposing any secrets to the chat."
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shims-secret-keepers.webp" />
+          <img
+            src="assets/shims-secret-keepers.png"
+            width="1344"
+            height="756"
+            alt="Security boundary diagram titled 'Shims are secret keepers': the chat client on the left sends high-level requests (Publish to YouTube, Model Request, Text to Speech) to the Shim server in the center. The Shim holds sensitive credentials—API keys and AWS IAM profiles—server-side and calls YouTube, Amazon Bedrock, and Amazon Polly on the right, so secrets are never exposed to the chat prompt, context window, or client sandbox."
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </figure>
 
       <figure class="triptych-sheet" id="chat-mailman">
-        <img
-          src="assets/shims-talk-to-each-other.png"
-          width="1408"
-          height="768"
-          alt="Diagram titled Shims help chats talk to each other: on the left, Claude and AWS Quick send envelopes toward Shim wearing a blue mailman cap and leather mailbag in the center (highlighted in yellow); Shim delivers those envelopes onward to Muse and Gemini on the right."
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shims-talk-to-each-other.webp" />
+          <img
+            src="assets/shims-talk-to-each-other.png"
+            width="1344"
+            height="756"
+            alt="Cross-client messaging diagram titled 'Shims help chats talk to each other': Claude and AWS Quick on the left send messages and files through Shim—depicted as a mailman with a cap and mailbag in the center—which relays them onward to Muse and Gemini on the right. Acting as a shared MCP hub hosted on AWS Amplify, Shim Shimma lets isolated AI chat assistants exchange payloads, artifacts, and handoffs."
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </figure>
 
       <figure class="triptych-sheet" id="easy-to-use">
-        <img
-          src="assets/shims-easy-use-make.png"
-          width="1344"
-          height="610"
-          alt="Split diagram titled Easy to Use on the left and Easy to Make on the right: on the left, the blue chat mascot clicks Connect on an Add Connector dialog for Shim Shimma; on the right, the blue chat mascot says Make and Publish a Shim and a new green wedge Shim mascot pops out in a POOF cloud."
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shims-easy-use-make.webp" />
+          <img
+            src="assets/shims-easy-use-make.png"
+            width="1344"
+            height="610"
+            alt="Two-panel workflow diagram titled 'Easy to Use' and 'Easy to Make'. Left panel (Easy to Use): a chat assistant opens '+ Add Connector', enters Shim Shimma's MCP endpoint, and clicks Connect with OAuth sign-in. Right panel (Easy to Make): from chat, the user instructs 'Make and publish a Shim', and a new reusable Shim tool appears with its own isolated dependencies—deployable to any connected MCP client."
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+
+      <figure class="triptych-sheet" id="what-provides">
+        <picture>
+          <source type="image/webp" srcset="assets/shims-what-provides.webp" />
+          <img
+            src="assets/shims-what-provides.png"
+            width="1344"
+            height="756"
+            alt="Three-column platform overview titled 'What does Shim Shimma provide?' Column 1 (CONNECTOR — Tasks, Flows &amp; Files): Claude, Gemini, and Muse connect through Shim's MCP task switchboard to orchestrate workflows and read or write shared S3 Files storage. Column 2 (RUN HISTORY — All Runs in One Place): AWS Amplify tracks every execution with checkmarked status history in one central dashboard. Column 3 (SHIM CONTROLS): Operators enable or disable individual shims with ON/OFF toggles, upload or download shim bundles, and enforce OAuth and role-based permissions via Amazon Cognito groups and Postgres."
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <figcaption class="bridge-callout">
           <a class="btn-primary btn-lg" href="deploy.html">Deploy to Amplify &rarr;</a>
         </figcaption>

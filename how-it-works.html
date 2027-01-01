@@ -50,15 +50,18 @@
       <h1 class="bridge-page-title">How does the shim run my chat model?</h1>
 
       <figure class="simple-diagram-frame triptych-sheet bridge-diagram-frame">
-        <img
-          src="assets/shims-ai-bridge.png"
-          width="1408"
-          height="768"
-          alt="Diagram titled Shims are AI bridges: on the left is the Chat box with the LLM chip character; across the MCP Layer in the middle, the LLM sends Make Artifact to the Shim Library on the right. When the library needs AI, it sends an AI Request to the Switchboard, which passes yellow-highlighted Ask AI prompts back to the Chat LLM and receives ticketed replies. Once finished, the Switchboard sends the AI Response back to the Library, which returns the final Artifact to the Chat LLM."
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-        />
+        <picture>
+          <source type="image/webp" srcset="assets/shims-ai-bridge.webp" />
+          <img
+            src="assets/shims-ai-bridge.png"
+            width="1344"
+            height="756"
+            alt="Detailed MCP inversion-of-control sequence diagram titled 'Shims are AI bridges': the Chat LLM on the left invokes a tool ('Make Artifact') across the MCP Layer to a Shim Library on the right. Whenever the library needs AI reasoning, it sends an OpenAI-compatible AI Request to an internal Switchboard, which pauses execution and returns an 'Ask AI' prompt back to the Chat LLM as a normal MCP tool response. After the user's chat model answers using its existing quota, the Switchboard resumes the paused library with the ticketed AI Response until the library finishes and returns the final Artifact."
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </picture>
         <figcaption class="bridge-callout">
           <span class="bridge-callout-line">YOUR CHAT&rsquo;S AI MODEL WITH EXTERNAL LIBRARIES NOT IN YOUR SANDBOX!</span>
         </figcaption>
