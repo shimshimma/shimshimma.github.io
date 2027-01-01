@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <title>How does the shim run my chat model? — Shim Shimma</title>
+  <meta name="description"
+    content="See how a shim uses your chat's own AI model over MCP using an ask-AI switchboard loop." />
+  <meta property="og:title" content="How does the shim run my chat model? — Shim Shimma" />
+  <meta property="og:description"
+    content="A simple diagram showing how shims act as AI bridges over MCP to ask your chat model for help and return artifacts." />
+  <meta property="og:image" content="assets/shims-ai-bridge.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+
+<body class="one-view-body">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html" aria-label="Shim Shimma Home">
+        <svg class="brand-mark" viewBox="0 0 36 28" width="28" height="22" fill="none" aria-hidden="true">
+          <path d="M2 24L32 5L34 24H2Z" fill="#df5320" stroke="#1a1816" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M10 19H31M16 14.5H31.5M22 10H32" stroke="#1a1816" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Shim Shimma</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav-link" href="index.html">Home</a>
+        <a class="site-nav-link" href="shims-as-ai-bridge.html">Chat LLMs <svg class="nav-heart" viewBox="0 0 16 14" width="13" height="12" aria-label="love" role="img"><path d="M8 13s-6.5-4.1-6.5-8.2A3.6 3.6 0 0 1 8 2.8a3.6 3.6 0 0 1 6.5 2C14.5 8.9 8 13 8 13Z" fill="#e0441f" stroke="#1a1816" stroke-width="1.3" stroke-linejoin="round" /></svg> external libraries</a>
+        <a class="site-nav-link" href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="site-cta-zone">
+        <a class="btn-primary" href="deploy.html">Deploy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bridge-page-main">
+    <div class="container bridge-page-inner">
+      <h1 class="bridge-page-title">How does the shim run my chat model?</h1>
+
+      <figure class="simple-diagram-frame triptych-sheet bridge-diagram-frame">
+        <img
+          src="assets/shims-ai-bridge.png"
+          width="1408"
+          height="768"
+          alt="Diagram titled Shims are AI bridges: on the left is the Chat box with the LLM chip character; across the MCP Layer in the middle, the LLM sends Make Artifact to the Shim Library on the right. When the library needs AI, it sends an AI Request to the Switchboard, which passes yellow-highlighted Ask AI prompts back to the Chat LLM and receives ticketed replies. Once finished, the Switchboard sends the AI Response back to the Library, which returns the final Artifact to the Chat LLM."
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        />
+        <figcaption class="bridge-callout">
+          <span class="bridge-callout-line">YOUR CHAT&rsquo;S AI MODEL WITH EXTERNAL LIBRARIES NOT IN YOUR SANDBOX!</span>
+        </figcaption>
+      </figure>
+
+      <div class="bridge-page-links">
+        <a class="diagram-sublink" href="index.html">&larr; Back to main diagram</a>
+        <a class="diagram-sublink" href="deploy.html">Deploy to Amplify &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer one-view-footer">
+    <div class="container site-footer-inner">
+      <p class="footer-brand">Shim Shimma &middot; MITNC-1.0</p>
+      <div class="footer-links">
+        <a href="index.html">Diagram</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="deploy.html">Deploy guide</a>
+        <a href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas" target="_blank" rel="noopener">Amplify Your Ideas Hackathon</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

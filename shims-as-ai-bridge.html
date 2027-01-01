@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf7ee" />
+  <title>Using an MCP server to delegate AI calls to chat LLMs — Shim Shimma</title>
+  <meta name="description"
+    content="How a Shim catches OpenAI-compatible AI requests on an MCP server and bounces them back to your chat's own LLM to do the thinking." />
+  <meta property="og:title" content="Using an MCP server to delegate AI calls to chat LLMs — Shim Shimma" />
+  <meta property="og:description"
+    content="A simple diagram and walkthrough showing how shims act as AI bridges over MCP to ask your chat model for help and return artifacts." />
+  <meta property="og:image" content="assets/shims-ai-bridge.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+</head>
+
+<body class="triptych-body">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html" aria-label="Shim Shimma Home">
+        <svg class="brand-mark" viewBox="0 0 36 28" width="28" height="22" fill="none" aria-hidden="true">
+          <path d="M2 24L32 5L34 24H2Z" fill="#df5320" stroke="#1a1816" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M10 19H31M16 14.5H31.5M22 10H32" stroke="#1a1816" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Shim Shimma</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav-link" href="index.html">Home</a>
+        <a class="site-nav-link is-current-page" href="shims-as-ai-bridge.html">Chat LLMs <svg class="nav-heart" viewBox="0 0 16 14" width="13" height="12" aria-label="love" role="img"><path d="M8 13s-6.5-4.1-6.5-8.2A3.6 3.6 0 0 1 8 2.8a3.6 3.6 0 0 1 6.5 2C14.5 8.9 8 13 8 13Z" fill="#e0441f" stroke="#1a1816" stroke-width="1.3" stroke-linejoin="round" /></svg> external libraries</a>
+        <a class="site-nav-link" href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="site-cta-zone">
+        <a class="btn-primary" href="deploy.html">Deploy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bridge-page-main">
+    <div class="container bridge-page-inner">
+      <h1 class="bridge-page-title">Using an MCP server to delegate AI calls to chat LLMs</h1>
+
+      <figure class="simple-diagram-frame triptych-sheet bridge-diagram-frame">
+        <img
+          src="assets/shims-ai-bridge.png"
+          width="1408"
+          height="768"
+          alt="Diagram titled Shims are AI bridges: on the left is the Chat box with the LLM chip character; across the MCP Layer in the middle, the LLM sends Make Artifact to the Shim Library on the right. When the library needs AI, it sends an AI Request to the Switchboard, which passes yellow-highlighted Ask AI prompts back to the Chat LLM and receives ticketed replies. Once finished, the Switchboard sends the AI Response back to the Library, which returns the final Artifact to the Chat LLM."
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        />
+        <figcaption class="bridge-callout">
+          <span class="bridge-callout-line">YOUR CHAT&rsquo;S AI MODEL WITH EXTERNAL LIBRARIES NOT IN YOUR SANDBOX!</span>
+        </figcaption>
+      </figure>
+
+      <article class="bridge-article">
+        <p>I don&rsquo;t think I&rsquo;ve seen this idea anywhere else, and honestly, I was pretty shocked when it actually worked.</p>
+
+        <p>Most AI libraries just talk to an <a href="https://platform.openai.com/docs/api-reference" target="_blank" rel="noopener">OpenAI-compatible URL</a>: send a request, wait for an answer. <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP servers</a> work the opposite way: your chat bot calls the server and waits. So people usually assume that if a server needs AI work, it has to call some separate remote LLM.</p>
+
+        <p>With a Shim, though, there is <em>always</em> a smart LLM sitting right at the other end of the line: your chat window. So instead of wiring up a second AI on the server, we catch whatever requests the server&rsquo;s libraries make and turn them into messages for your chat&rsquo;s LLM to answer.</p>
+
+        <p>It&rsquo;s basically <a href="https://en.wikipedia.org/wiki/Inversion_of_control" target="_blank" rel="noopener">inversion of control</a>. Normally, your chat bot drives everything. Here, the library on the server coordinates the calls to build the final result, and your chat model steps in to do the thinking. Weirdly simple, and once you see it work, jawdropping.</p>
+
+        <aside class="aside-dialog" role="note" aria-labelledby="aside-hackathon-title">
+          <div class="aside-dialog-bar">
+            <svg class="aside-dialog-icon" viewBox="0 0 24 20" width="20" height="16" fill="none" aria-hidden="true">
+              <path d="M1.5 17L21 4L22.5 17H1.5Z" fill="#df5320" stroke="#1a1816" stroke-width="2" stroke-linejoin="round" />
+              <path d="M7 13.5H20.5M12 10H21" stroke="#1a1816" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <span class="aside-dialog-title" id="aside-hackathon-title">Aside: How a hackathon headache led to this</span>
+          </div>
+          <div class="aside-dialog-body">
+            <figure class="aside-dialog-figure">
+              <img
+                src="assets/shims-hackathon-idea.png"
+                width="1344"
+                height="756"
+                alt="Cartoon illustration showing a chained brick wall labeled NO CAPACITY beside a tiny eyedropper labeled FREE TIER; in the center, the orange Shim mascot gets a lightbulb idea while the blue chat mascot waves from an open window on the right."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <p>For this hackathon, I just wanted a quick video of a Shim talking to an external AI agent. Getting free, working AI right now is rough&mdash;<a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">AWS Bedrock</a>, <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Google Gemini</a>, and <a href="https://www.oracle.com/artificial-intelligence/generative-ai/" target="_blank" rel="noopener">Oracle Generative AI</a> lock down their models hard even on free tiers, and <a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a>&rsquo;s free models rarely have capacity. The only free API I got working was <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Cloudflare Workers AI</a>, and what you get there is pretty paltry.</p>
+            <p>After fighting quotas way too long, it hit me: why jump through hoops for an external API when I can just use the chat&rsquo;s AI instead?</p>
+          </div>
+        </aside>
+
+        <hr />
+
+        <h2>How the OpenAI connector trick works</h2>
+
+        <figure class="triptych-sheet bridge-inline-figure">
+          <img
+            src="assets/shims-openai-disguise.png"
+            width="1344"
+            height="756"
+            alt="Cartoon illustration of a code library book handing a request envelope to a switchboard wearing disguise glasses, fake nose, and mustache, while the orange Shim wedge hides behind holding up a wooden sign reading OPENAI."
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <p>You don&rsquo;t have to rewrite external libraries to pull this off. Almost every modern AI tool lets you swap out the API address it talks to&mdash;usually just a <code>base_url</code> setting.</p>
+
+        <p>Inside the Shim, you run a tiny local stand-in pretending to be an OpenAI endpoint. When a library tries to call an LLM, the connector catches the request, pauses the library, and sends that exact prompt back to your chat window as a normal tool response. Your chat bot (Gemini, Claude, Muse, whatever you&rsquo;re using) answers on your existing chat quota and sends it back on the next call. The connector wakes the library up with a standard OpenAI-shaped reply, and the library keeps chugging along with zero idea it&rsquo;s talking to a chat window.</p>
+
+        <hr />
+
+        <h2>Why this makes your chat way more powerful</h2>
+
+        <p>Since the code runs on the Shim, you can hook real tools into your chat without fighting or cluttering its sandbox. It also makes everything portable. Some chat clients come with libraries like <a href="https://numpy.org/" target="_blank" rel="noopener">NumPy</a> pre-installed and others don&rsquo;t, so keeping them on the Shim means the same tool just works no matter which client calls it (basically a skill, except the dependencies actually come with it).</p>
+
+        <p>The main catch is there&rsquo;s still no GPU over there, so stick to CPU-friendly libraries. I&rsquo;d also skip headless browser recording with <a href="https://playwright.dev/" target="_blank" rel="noopener">Playwright</a>, since most sites just block AWS domains as bots anyway.</p>
+
+        <p>Here is the kind of lightweight stuff that works well:</p>
+
+        <ul class="bridge-article-list">
+          <li><strong>Prompt and skill evals:</strong> I used Google&rsquo;s <a href="https://google.github.io/adk-docs/" target="_blank" rel="noopener">ADK</a> and AWS&rsquo;s <a href="https://github.com/strands-agents/sdk-python" target="_blank" rel="noopener">Strands</a> harnesses to test how my local skills were automated. <a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">DSPy</a> and <a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">Promptfoo</a> fit right in here too, running test suites on the server and only pinging your chat when something needs a rewrite.</li>
+          <li><strong>Images and 3D:</strong> <a href="https://python-pillow.org/" target="_blank" rel="noopener">Pillow</a> handles cropping, resizing, and contact sheets fast on a basic CPU, while <a href="https://trimesh.org/" target="_blank" rel="noopener">Trimesh</a> or <a href="https://github.com/SolidCode/SolidPython" target="_blank" rel="noopener">SolidPython</a> can build lightweight 3D meshes for a <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a> viewer.</li>
+          <li><strong>Big data and strict math:</strong> <a href="https://duckdb.org/" target="_blank" rel="noopener">DuckDB</a> and <a href="https://pola.rs/" target="_blank" rel="noopener">Polars</a> tear through giant CSV or JSON files in milliseconds, and <a href="https://www.sympy.org/" target="_blank" rel="noopener">SymPy</a> or <a href="https://developers.google.com/optimization" target="_blank" rel="noopener">OR-Tools</a> handle the rigid math and scheduling constraints that LLMs constantly trip over.</li>
+          <li><strong>Diagrams, PDFs, and code checks:</strong> <a href="https://graphviz.org/" target="_blank" rel="noopener">Graphviz</a> draws clean SVGs, <a href="https://pymupdf.readthedocs.io/" target="_blank" rel="noopener">PyMuPDF</a> pulls text out of ugly PDFs, and <a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener">Ruff</a> or <a href="https://tree-sitter.github.io/tree-sitter/" target="_blank" rel="noopener">Tree-sitter</a> catch broken code on the spot so you aren&rsquo;t burning chat turns on basic mistakes.</li>
+        </ul>
+
+        <aside class="whisper-note" aria-labelledby="whisper-note-title">
+          <h2 id="whisper-note-title">Don&rsquo;t tell anyone</h2>
+          <p>As cool as this is, I&rsquo;m honestly a little nervous sharing it. A lot of AI companies make their real money off external APIs, and if this kind of inversion ever gets too popular, custom connectors are probably going to get locked behind paywalls.</p>
+          <p>So shhhhhh, please keep it quiet.</p>
+        </aside>
+      </article>
+
+      <div class="bridge-page-links">
+        <a class="diagram-sublink" href="index.html#ai-bridges">&larr; Back to Home</a>
+        <a class="btn-primary btn-lg" href="deploy.html">Deploy to Amplify &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer one-view-footer">
+    <div class="container site-footer-inner">
+      <p class="footer-brand">Shim Shimma &middot; MITNC-1.0</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shims-as-ai-bridge.html">AI Bridge</a>
+        <a href="deploy.html">Deploy</a>
+        <a href="https://github.com/shimshimma/shimshimma" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas" target="_blank" rel="noopener">Amplify Your Ideas Hackathon</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
